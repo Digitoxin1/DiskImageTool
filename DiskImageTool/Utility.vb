@@ -106,7 +106,7 @@ Module Utility
             Extensions(Counter) = "*" & Extensions(Counter)
         Next
 
-        Return Description & " (" & String.Join("; ", Extensions) & ")|" & String.Join(";", Extensions)
+        Return Description & "|" & String.Join(";", Extensions)
     End Function
 
     Public Function FillArray(Length As UInteger, FillChar As Byte) As Byte()
