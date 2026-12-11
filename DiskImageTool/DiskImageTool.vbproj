@@ -217,9 +217,7 @@
     <Compile Include="Flux\Greaseweazle\Controls\ReadDiskOutput.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Flux\Greaseweazle\Forms\ReadDiskForm.Init.vb">
-      <SubType>Form</SubType>
-    </Compile>
+    <Compile Include="Flux\Greaseweazle\Forms\ReadDiskForm.Init.vb" />
     <Compile Include="Flux\Greaseweazle\Forms\ReadDiskForm.Verify.vb">
       <SubType>Form</SubType>
     </Compile>
