@@ -182,11 +182,20 @@ Module ImageIO
                 Data = IO.File.ReadAllBytes(ImageData.SourceFile)
             End If
 
-            Dim FloppyImageType = GetImageTypeFromHeader(Data)
-
             If SetChecksum Then
                 ImageData.Checksum = CRC32.ComputeChecksum(Data)
             End If
+
+            If ImageFormats.PDI.PDIDecoder.IsType1(Data) Then
+                ImageData.ReadOnly = True
+                Data = ImageFormats.PDI.PDIDecoder.Decode(Data)
+                If Data Is Nothing Then
+                    ImageData.InvalidImage = True
+                    Return Nothing
+                End If
+            End If
+
+            Dim FloppyImageType = GetImageTypeFromHeader(Data)
 
             FloppyImage = TryLoadTypedImage(FloppyImageType, Data)
             If FloppyImage Is Nothing Then
@@ -319,6 +328,7 @@ Module ImageIO
         FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_AdvancedSectorImage, FloppyImageFormats.AdvancedSectorFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_BitstreamImage, FloppyImageFormats.BitstreamFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_IMZ, FloppyImageFormats.IMZ_EXTENSION)
+        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FloppyImageType_PDI, FloppyImageFormats.PDI_EXTENSION)
         FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_VFD, FloppyImageFormats.VFDFileExtensions)
 
         Dim ImageTypes = {
@@ -464,6 +474,11 @@ Module ImageIO
     End Function
 
     Public Function SaveDiskImageToFile(Disk As DiskImage.Disk, FilePath As String, DoBackup As Boolean) As SaveImageResponse
+        If IO.Path.GetExtension(FilePath).Equals(FloppyImageFormats.PDI_EXTENSION, StringComparison.OrdinalIgnoreCase) Then
+            MsgBox(My.Resources.Dialog_SaveNotSupported, MsgBoxStyle.Exclamation)
+            Return SaveImageResponse.Cancelled
+        End If
+
         Dim FileImageType = GetImageTypeFromFileName(FilePath)
         Dim DiskImageType = Disk.Image.ImageType
 

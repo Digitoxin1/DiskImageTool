@@ -3,6 +3,7 @@
 Public NotInheritable Class FloppyImageFormats
 
     Public Const IMZ_EXTENSION As String = ".imz"
+    Public Const PDI_EXTENSION As String = ".pdi"
 
     Private Shared ReadOnly _Formats As New Dictionary(Of FloppyImageType, FloppyImageFormatInfo) From {
         {FloppyImageType.BasicSectorImage, New FloppyImageFormatInfo(
@@ -50,6 +51,7 @@ Public NotInheritable Class FloppyImageFormats
     Private Shared ReadOnly _SectorAliases As SectorAlias() = {
         New SectorAlias(".img", Function() My.Resources.FloppyImageType_BasicSectorImage, True, True, False),
         New SectorAlias(IMZ_EXTENSION, Function() My.Resources.FileType_IMZ, False, False, False),
+        New SectorAlias(PDI_EXTENSION, Function() My.Resources.FloppyImageType_PDI, False, False, False),
         New SectorAlias(".vfd", Function() My.Resources.FileType_VFD, True, False, True),
         New SectorAlias(".flp", Function() My.Resources.FileType_VFD, True, False, True),
         New SectorAlias(".dsk", Function() My.Resources.FloppyImageType_BasicSectorImage, True, True, False)

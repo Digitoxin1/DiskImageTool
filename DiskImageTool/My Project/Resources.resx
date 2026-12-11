@@ -2875,6 +2875,10 @@ Do you wish to overwrite?</value>
     <value>PCE</value>
     <comment>@Invariant</comment>
   </data>
+  <data name="FloppyImageType_PDI" xml:space="preserve">
+    <value>Preservation Disk Image</value>
+    <comment>@Invariant</comment>
+  </data>
   <data name="FloppyImageType_TD0" xml:space="preserve">
     <value>TeleDisk</value>
     <comment>@Invariant</comment>

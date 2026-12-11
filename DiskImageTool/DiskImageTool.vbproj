@@ -271,6 +271,7 @@
     <Compile Include="ImageFormats\CP2\CP2SectorHeader.vb" />
     <Compile Include="ImageFormats\CP2\CP2Segment.vb" />
     <Compile Include="ImageFormats\CP2\CP2Track.vb" />
+    <Compile Include="ImageFormats\PDI\PDIDecoder.vb" />
     <Compile Include="Lib\FileDialogFilterBuilder.vb" />
     <Compile Include="Lib\VistaFolderPicker.vb" />
     <Compile Include="Modules\Dialogs.vb" />
