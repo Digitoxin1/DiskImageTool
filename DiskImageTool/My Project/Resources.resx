@@ -2879,6 +2879,10 @@ Do you wish to overwrite?</value>
     <value>TeleDisk</value>
     <comment>@Invariant</comment>
   </data>
+  <data name="FloppyImageType_CP2" xml:space="preserve">
+    <value>Copy II PC</value>
+    <comment>@Invariant</comment>
+  </data>
   <data name="FloppyImageType_IMD" xml:space="preserve">
     <value>ImageDisk</value>
     <comment>@Invariant</comment>

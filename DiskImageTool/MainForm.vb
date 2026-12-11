@@ -2243,6 +2243,8 @@ Public Class MainForm
             Updated = D86FImageForm.Display(FilePanelMain.CurrentImage.Disk)
         ElseIf FilePanelMain.CurrentImage.Disk.Image.ImageType = FloppyImageType.TD0Image Then
             Updated = TD0ImageForm.Display(FilePanelMain.CurrentImage.Disk)
+        ElseIf FilePanelMain.CurrentImage.Disk.Image.ImageType = FloppyImageType.CP2Image Then
+            Updated = CP2ImageForm.Display(FilePanelMain.CurrentImage.Disk)
         ElseIf FilePanelMain.CurrentImage.Disk.Image.ImageType = FloppyImageType.IMDImage Then
             Updated = IMDImageForm.Display(FilePanelMain.CurrentImage.Disk)
         ElseIf FilePanelMain.CurrentImage.Disk.Image.ImageType = FloppyImageType.PSIImage Then

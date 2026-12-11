@@ -2385,6 +2385,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to Copy II PC.
+        '''</summary>
+        Friend ReadOnly Property FloppyImageType_CP2() As String
+            Get
+                Return ResourceManager.GetString("FloppyImageType_CP2", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to HxC HFE(v1).
         '''</summary>
         Friend ReadOnly Property FloppyImageType_HFE() As String

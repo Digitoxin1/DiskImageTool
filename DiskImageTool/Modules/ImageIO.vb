@@ -34,6 +34,7 @@ Module ImageIO
         {FloppyImageType.PRIImage, Function(d) ImageFormats.PRI.ImageLoad(d)},
         {FloppyImageType.PSIImage, Function(d) ImageFormats.PSI.ImageLoad(d)},
         {FloppyImageType.TD0Image, Function(d) ImageFormats.TD0.ImageLoad(d)},
+        {FloppyImageType.CP2Image, Function(d) ImageFormats.CP2.ImageLoad(d)},
         {FloppyImageType.TranscopyImage, Function(d) ImageFormats.TC.ImageLoad(d)}}
 
     Public Enum SaveImageResponse
@@ -291,6 +292,8 @@ Module ImageIO
             Return FloppyImageType.IMDImage
         ElseIf Encoding.UTF8.GetString(Data, 0, 2).ToUpper = "TD" Then
             Return FloppyImageType.TD0Image
+        ElseIf Data.Length >= 16 AndAlso Encoding.UTF8.GetString(Data, 0, 16) = "SOFTWARE PIRATES" Then
+            Return FloppyImageType.CP2Image
         ElseIf BitConverter.ToUInt16(Data, 0) = &HA55A Then
             Return FloppyImageType.TranscopyImage
         Else
@@ -321,6 +324,7 @@ Module ImageIO
         Dim ImageTypes = {
             FloppyImageType.IMDImage,
             FloppyImageType.TD0Image,
+            FloppyImageType.CP2Image,
             FloppyImageType.PRIImage,
             FloppyImageType.PSIImage,
             FloppyImageType.D86FImage,
@@ -360,6 +364,10 @@ Module ImageIO
 
         If ImageType = FloppyImageType.TD0Image Then
             AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.TD0Image)
+        End If
+
+        If ImageType = FloppyImageType.CP2Image Then
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.CP2Image)
         End If
 
         If imageGroup <> FloppyImageGroup.AdvancedSectorImage Then
@@ -571,7 +579,7 @@ Module ImageIO
             Return True
         End If
 
-        If FileImageType = FloppyImageType.TD0Image Then
+        If FileImageType = FloppyImageType.TD0Image OrElse FileImageType = FloppyImageType.CP2Image Then
             MsgBox(My.Resources.Dialog_SaveNotSupported, MsgBoxStyle.Exclamation)
             Return False
         End If
@@ -617,7 +625,7 @@ Module ImageIO
         Select Case ImageType
             Case FloppyImageType.HFEImage, FloppyImageType.MFMImage, FloppyImageType.TranscopyImage, FloppyImageType.D86FImage, FloppyImageType.PRIImage
                 Return FloppyImageGroup.BitstreamImage
-            Case FloppyImageType.IMDImage, FloppyImageType.PSIImage, FloppyImageType.TD0Image
+            Case FloppyImageType.IMDImage, FloppyImageType.PSIImage, FloppyImageType.TD0Image, FloppyImageType.CP2Image
                 Return FloppyImageGroup.AdvancedSectorImage
             Case Else
                 Return FloppyImageGroup.BasicSectorImage

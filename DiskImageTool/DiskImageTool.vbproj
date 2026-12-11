@@ -31,7 +31,7 @@
     <ProductName>DiskImageTool</ProductName>
     <PublisherName>Digitoxin</PublisherName>
     <ApplicationRevision>0</ApplicationRevision>
-    <ApplicationVersion>2.47.0.%2a</ApplicationVersion>
+    <ApplicationVersion>2.48.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -217,7 +217,9 @@
     <Compile Include="Flux\Greaseweazle\Controls\ReadDiskOutput.vb">
       <SubType>UserControl</SubType>
     </Compile>
-    <Compile Include="Flux\Greaseweazle\Forms\ReadDiskForm.Init.vb" />
+    <Compile Include="Flux\Greaseweazle\Forms\ReadDiskForm.Init.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Flux\Greaseweazle\Forms\ReadDiskForm.Verify.vb">
       <SubType>Form</SubType>
     </Compile>
@@ -261,6 +263,14 @@
     <Compile Include="ImageFormats\TD0\TD0SectorHeader.vb" />
     <Compile Include="ImageFormats\TD0\TD0Track.vb" />
     <Compile Include="ImageFormats\TD0\TD0TrackHeader.vb" />
+    <Compile Include="ImageFormats\CP2\CP2Constants.vb" />
+    <Compile Include="ImageFormats\CP2\CP2FloppyImage.vb" />
+    <Compile Include="ImageFormats\CP2\CP2Image.vb" />
+    <Compile Include="ImageFormats\CP2\CP2Loader.vb" />
+    <Compile Include="ImageFormats\CP2\CP2Sector.vb" />
+    <Compile Include="ImageFormats\CP2\CP2SectorHeader.vb" />
+    <Compile Include="ImageFormats\CP2\CP2Segment.vb" />
+    <Compile Include="ImageFormats\CP2\CP2Track.vb" />
     <Compile Include="Lib\FileDialogFilterBuilder.vb" />
     <Compile Include="Lib\VistaFolderPicker.vb" />
     <Compile Include="Modules\Dialogs.vb" />
@@ -629,6 +639,12 @@
     <Compile Include="Forms\ImageForms\TD0ImageForm.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\ImageForms\CP2ImageForm.Designer.vb">
+      <DependentUpon>CP2ImageForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ImageForms\CP2ImageForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\ImageForms\IMDImageForm.Designer.vb">
       <DependentUpon>IMDImageForm.vb</DependentUpon>
     </Compile>
@@ -869,6 +885,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\ImageForms\TD0ImageForm.resx">
       <DependentUpon>TD0ImageForm.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ImageForms\CP2ImageForm.resx">
+      <DependentUpon>CP2ImageForm.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\UndeleteForm.resx">

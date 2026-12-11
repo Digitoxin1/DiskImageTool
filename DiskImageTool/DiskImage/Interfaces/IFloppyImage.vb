@@ -11,6 +11,7 @@ Namespace DiskImage
         HFEImage
         IMDImage
         TD0Image
+        CP2Image
     End Enum
 
     Public Interface IFloppyImage

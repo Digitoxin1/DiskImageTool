@@ -129,6 +129,11 @@
         End Function
 
         Public Sub Reinitialize()
+            Dim MappedImage = TryCast(_FloppyImage, MappedFloppyImage)
+            If MappedImage IsNot Nothing Then
+                MappedImage.RefreshFromBootSector()
+            End If
+
             _BPB = GetBPB(_FloppyImage.BytesPerSector)
             _FATTables.Reinitialize(_BPB)
             _DiskParams = FloppyDiskFormatGetParams(InferFloppyDiskFormat())

@@ -17,6 +17,7 @@ Namespace DiskImage
         Private _ImageSize As Integer
         Private _Sectors() As BitstreamSector
         Private _SideCount As Byte
+        Private _SourceFormat As FloppyDiskFormat
         Private _TrackCount As UShort
         Private _Tracks() As TrackData
 
@@ -204,8 +205,8 @@ Namespace DiskImage
         End Function
 
         Public Sub InitDiskFormat(DiskFormat As FloppyDiskFormat)
-            InferFloppyDiskFormat(DiskFormat)
-            InitProtectedSectors()
+            _SourceFormat = DiskFormat
+            RefreshFromBootSector()
         End Sub
 
         ''' <summary>
@@ -229,6 +230,11 @@ Namespace DiskImage
         Public Function IsTranslatedSector(Sector As UInteger) As Boolean Implements IFloppyImage.IsTranslatedSector
             Return _TranslatedSectors.Contains(Sector)
         End Function
+
+        Public Sub RefreshFromBootSector()
+            InferFloppyDiskFormat(_SourceFormat)
+            InitProtectedSectors()
+        End Sub
 
         Public Function Resize(Length As Integer) As Boolean Implements IFloppyImage.Resize
             Return False
@@ -551,7 +557,7 @@ Namespace DiskImage
 
             For Cylinder = 0 To Math.Max(_TrackCount, TrackCount) - 1
                 For Side = 0 To _SideCount - 1
-                    If Cylinder < TrackCount Then
+                    If Cylinder < TrackCount AndAlso Side < _BPB.NumberOfHeads Then
                         Dim TrackData = GetTrack(Cylinder, Side)
                         Dim TrackIsStandard As Boolean = False
                         If TrackData IsNot Nothing Then

@@ -95,12 +95,12 @@ Partial Class PSIImageForm
         Me.TableLayoutPanelGrids.Controls.Add(Me.DataGridViewSectors, 1, 1)
         Me.TableLayoutPanelGrids.Dock = System.Windows.Forms.DockStyle.Fill
         Me.TableLayoutPanelGrids.GrowStyle = System.Windows.Forms.TableLayoutPanelGrowStyle.FixedSize
-        Me.TableLayoutPanelGrids.Location = New System.Drawing.Point(12, 132)
+        Me.TableLayoutPanelGrids.Location = New System.Drawing.Point(12, 148)
         Me.TableLayoutPanelGrids.Name = "TableLayoutPanelGrids"
         Me.TableLayoutPanelGrids.RowCount = 2
         Me.TableLayoutPanelGrids.RowStyles.Add(New System.Windows.Forms.RowStyle())
         Me.TableLayoutPanelGrids.RowStyles.Add(New System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100.0!))
-        Me.TableLayoutPanelGrids.Size = New System.Drawing.Size(680, 376)
+        Me.TableLayoutPanelGrids.Size = New System.Drawing.Size(680, 360)
         Me.TableLayoutPanelGrids.TabIndex = 1
         '
         'LblTracks
@@ -138,7 +138,7 @@ Partial Class PSIImageForm
         Me.DataGridViewTracks.ReadOnly = True
         Me.DataGridViewTracks.RowHeadersVisible = False
         Me.DataGridViewTracks.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridViewTracks.Size = New System.Drawing.Size(300, 359)
+        Me.DataGridViewTracks.Size = New System.Drawing.Size(300, 343)
         Me.DataGridViewTracks.TabIndex = 2
         '
         'DataGridViewSectors
@@ -156,7 +156,7 @@ Partial Class PSIImageForm
         Me.DataGridViewSectors.Name = "DataGridViewSectors"
         Me.DataGridViewSectors.RowHeadersVisible = False
         Me.DataGridViewSectors.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect
-        Me.DataGridViewSectors.Size = New System.Drawing.Size(364, 359)
+        Me.DataGridViewSectors.Size = New System.Drawing.Size(364, 343)
         Me.DataGridViewSectors.TabIndex = 3
         '
         'TableLayoutPanelHeader
@@ -177,10 +177,11 @@ Partial Class PSIImageForm
         Me.TableLayoutPanelHeader.Dock = System.Windows.Forms.DockStyle.Top
         Me.TableLayoutPanelHeader.Location = New System.Drawing.Point(12, 12)
         Me.TableLayoutPanelHeader.Name = "TableLayoutPanelHeader"
+        Me.TableLayoutPanelHeader.Padding = New System.Windows.Forms.Padding(0, 0, 0, 16)
         Me.TableLayoutPanelHeader.RowCount = 2
         Me.TableLayoutPanelHeader.RowStyles.Add(New System.Windows.Forms.RowStyle())
         Me.TableLayoutPanelHeader.RowStyles.Add(New System.Windows.Forms.RowStyle())
-        Me.TableLayoutPanelHeader.Size = New System.Drawing.Size(680, 120)
+        Me.TableLayoutPanelHeader.Size = New System.Drawing.Size(680, 136)
         Me.TableLayoutPanelHeader.TabIndex = 0
         '
         'LblVersion

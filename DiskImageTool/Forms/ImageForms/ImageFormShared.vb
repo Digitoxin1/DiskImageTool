@@ -24,6 +24,8 @@ Namespace ImageForm
             End If
 
             Column.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleCenter
+            Column.HeaderCell.Style.Alignment = DataGridViewContentAlignment.MiddleCenter
+
             Grid.Columns.Add(Column)
         End Sub
 
@@ -41,6 +43,7 @@ Namespace ImageForm
                 .SortMode = DataGridViewColumnSortMode.NotSortable
             }
             Column.DefaultCellStyle.Alignment = Alignment
+            Column.HeaderCell.Style.Alignment = Alignment
 
             If Format <> "" Then
                 Column.DefaultCellStyle.Format = Format

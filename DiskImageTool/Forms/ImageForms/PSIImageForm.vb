@@ -139,6 +139,7 @@ Public Class PSIImageForm
     End Sub
 
     Private Sub LocalizeForm()
+        ImageForm.LocalizeButtons(BtnUpdate, BtnCancel)
         Me.Text = String.Format(My.Resources.FloppyImageType_SectorImageProperties, My.Resources.FloppyImageType_PCE)
         LblVersion.Text = My.Resources.Label_Version
         LblFormat.Text = My.Resources.Label_Format
