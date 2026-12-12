@@ -197,6 +197,15 @@ Module ImageIO
 
             Dim FloppyImageType = GetImageTypeFromHeader(Data)
 
+            If FloppyImageType = FloppyImageType.BasicSectorImage Then
+                Dim FileExt = IO.Path.GetExtension(ImageData.FileName())
+
+                If FileExt.Equals(FloppyImageFormats.DCF_EXTENSION, StringComparison.OrdinalIgnoreCase) Then
+                    ImageData.ReadOnly = True
+                    Data = ExpandTruncatedDCF(Data)
+                End If
+            End If
+
             FloppyImage = TryLoadTypedImage(FloppyImageType, Data)
             If FloppyImage Is Nothing Then
                 If ImageLoaders.ContainsKey(FloppyImageType) Then
@@ -227,6 +236,35 @@ Module ImageIO
         ImageData.Modifications = Disk.Image.History.Changes
 
         Return Disk
+    End Function
+
+    Private Function ExpandTruncatedDCF(Data() As Byte) As Byte()
+        If Data Is Nothing OrElse Data.Length < BootSector.BOOT_SECTOR_SIZE Then
+            Return Data
+        End If
+
+        Dim DiskFormat As FloppyDiskFormat = FloppyDiskFormat.FloppyUnknown
+        Dim ImageBootSector As New BootSector(Data)
+
+        If ImageBootSector.BPB.IsValid Then
+            DiskFormat = FloppyDiskFormatGet(ImageBootSector.BPB)
+        ElseIf Data.Length >= BootSector.BOOT_SECTOR_SIZE + 3 AndAlso
+            Data(BootSector.BOOT_SECTOR_SIZE + 1) = &HFF AndAlso
+            Data(BootSector.BOOT_SECTOR_SIZE + 2) = &HFF Then
+
+            DiskFormat = FloppyDiskFormatGet(Data(BootSector.BOOT_SECTOR_SIZE))
+        End If
+
+        If DiskFormat = FloppyDiskFormat.FloppyUnknown Then
+            Return Data
+        End If
+
+        Dim FullSize As UInteger = FloppyDiskFormatGetParams(DiskFormat).BPBParams.SizeInBytes
+        If FullSize > Data.Length Then
+            Array.Resize(Data, CInt(FullSize))
+        End If
+
+        Return Data
     End Function
 
     Public Sub EmptyTempImagePath()
@@ -410,7 +448,7 @@ Module ImageIO
             AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.TranscopyImage)
         End If
 
-        'AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_All, ".*")
+        AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_All, ".*")
 
         If FilterIndex = 0 Then
             FilterIndex = CurrentIndex - 1

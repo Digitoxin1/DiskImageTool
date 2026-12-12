@@ -5,11 +5,12 @@ Public NotInheritable Class FloppyImageFormats
     Public Const IMZ_EXTENSION As String = ".imz"
     Public Const PDI_EXTENSION As String = ".pdi"
     Public Const DCF_EXTENSION As String = ".dcf"
+    Public Const IMA_EXTENSION As String = ".ima"
 
     Private Shared ReadOnly _Formats As New Dictionary(Of FloppyImageType, FloppyImageFormatInfo) From {
         {FloppyImageType.BasicSectorImage, New FloppyImageFormatInfo(
             FloppyImageType.BasicSectorImage,
-            ".ima",
+            IMA_EXTENSION,
             Function() My.Resources.FloppyImageType_BasicSectorImage)},
         {FloppyImageType.D86FImage, New FloppyImageFormatInfo(
             FloppyImageType.D86FImage,

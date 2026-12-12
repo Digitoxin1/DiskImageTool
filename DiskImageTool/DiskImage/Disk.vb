@@ -130,9 +130,7 @@
 
         Public Sub Reinitialize()
             Dim MappedImage = TryCast(_FloppyImage, MappedFloppyImage)
-            If MappedImage IsNot Nothing Then
-                MappedImage.RefreshFromBootSector()
-            End If
+            MappedImage?.RefreshFromBootSector()
 
             _BPB = GetBPB(_FloppyImage.BytesPerSector)
             _FATTables.Reinitialize(_BPB)
