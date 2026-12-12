@@ -321,31 +321,41 @@ Module ImageIO
     End Function
 
     Public Function GetLoadDialogFilters() As String
+        Const Indent As String = "     "
         Dim FileFilter As String
 
-        FileFilter = FileDialogGetFilter(My.Resources.FileType_AllDiskImages, FloppyImageFormats.AllFileExtensions)
-        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FloppyImageType_BasicSectorImage, FloppyImageFormats.BasicSectorFileExtensions)
-        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_AdvancedSectorImage, FloppyImageFormats.AdvancedSectorFileExtensions)
-        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_BitstreamImage, FloppyImageFormats.BitstreamFileExtensions)
-        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_IMZ, FloppyImageFormats.IMZ_EXTENSION)
-        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FloppyImageType_PDI, FloppyImageFormats.PDI_EXTENSION)
-        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_VFD, FloppyImageFormats.VFDFileExtensions)
-
-        Dim ImageTypes = {
-            FloppyImageType.IMDImage,
-            FloppyImageType.TD0Image,
+        Dim AdvancedImageTypes = {
             FloppyImageType.CP2Image,
-            FloppyImageType.PRIImage,
+            FloppyImageType.IMDImage,
             FloppyImageType.PSIImage,
+            FloppyImageType.TD0Image
+        }
+
+        Dim BitstreamImageTypes = {
             FloppyImageType.D86FImage,
             FloppyImageType.HFEImage,
             FloppyImageType.MFMImage,
+            FloppyImageType.PRIImage,
             FloppyImageType.TranscopyImage
         }
 
-        For Each t In ImageTypes
+        FileFilter = FileDialogGetFilter(My.Resources.FileType_AllDiskImages, FloppyImageFormats.AllFileExtensions)
+        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FloppyImageType_BasicSectorImage, FloppyImageFormats.BasicSectorFileExtensions)
+        FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FloppyImageType_DCF, FloppyImageFormats.DCF_EXTENSION)
+        FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FloppyImageType_PDI, FloppyImageFormats.PDI_EXTENSION)
+        FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FileType_VFD, FloppyImageFormats.VFDFileExtensions)
+        FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FileType_IMZ, FloppyImageFormats.IMZ_EXTENSION)
+
+        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_AdvancedSectorImage, FloppyImageFormats.AdvancedSectorFileExtensions)
+        For Each t In AdvancedImageTypes
             Dim info = FloppyImageFormats.GetInfo(t)
-            FileFilter = FileDialogAppendFilter(FileFilter, info.Name, info.Extension)
+            FileFilter = FileDialogAppendFilter(FileFilter, Indent & info.Name, info.Extension)
+        Next
+
+        FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_BitstreamImage, FloppyImageFormats.BitstreamFileExtensions)
+        For Each t In BitstreamImageTypes
+            Dim info = FloppyImageFormats.GetInfo(t)
+            FileFilter = FileDialogAppendFilter(FileFilter, Indent & info.Name, info.Extension)
         Next
 
         FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FileType_ZipArchive, ZipArchiveExt)
@@ -364,31 +374,6 @@ Module ImageIO
         AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_FloppyDiskImage, FloppyImageFormats.BasicSectorFileExtensionsSave)
         AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_VFD, FloppyImageFormats.VFDFileExtensions)
 
-        If ImageType = FloppyImageType.IMDImage OrElse imageGroup <> FloppyImageGroup.AdvancedSectorImage Then
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.IMDImage)
-        End If
-
-        If ImageType = FloppyImageType.PSIImage OrElse imageGroup <> FloppyImageGroup.AdvancedSectorImage Then
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.PSIImage)
-        End If
-
-        If ImageType = FloppyImageType.TD0Image Then
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.TD0Image)
-        End If
-
-        If ImageType = FloppyImageType.CP2Image Then
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.CP2Image)
-        End If
-
-        If imageGroup <> FloppyImageGroup.AdvancedSectorImage Then
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.D86FImage)
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.HFEImage)
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.MFMImage)
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.PRIImage)
-            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.TranscopyImage)
-        End If
-
-
         For Each Item As FloppyDiskFormat In System.Enum.GetValues(GetType(FloppyDiskFormat))
             Dim Extension = FloppyDiskFormatGetParams(Item).FileExtension
             If Extension <> "" Then
@@ -401,7 +386,31 @@ Module ImageIO
             End If
         Next
 
-        AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_All, ".*")
+        If ImageType = FloppyImageType.CP2Image Then
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.CP2Image)
+        End If
+
+        If ImageType = FloppyImageType.IMDImage OrElse imageGroup <> FloppyImageGroup.AdvancedSectorImage Then
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.IMDImage)
+        End If
+
+        If ImageType = FloppyImageType.PSIImage OrElse imageGroup <> FloppyImageGroup.AdvancedSectorImage Then
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.PSIImage)
+        End If
+
+        If ImageType = FloppyImageType.TD0Image Then
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.TD0Image)
+        End If
+
+        If imageGroup <> FloppyImageGroup.AdvancedSectorImage Then
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.D86FImage)
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.HFEImage)
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.MFMImage)
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.PRIImage)
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, FloppyImageType.TranscopyImage)
+        End If
+
+        'AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_All, ".*")
 
         If FilterIndex = 0 Then
             FilterIndex = CurrentIndex - 1
@@ -474,7 +483,12 @@ Module ImageIO
     End Function
 
     Public Function SaveDiskImageToFile(Disk As DiskImage.Disk, FilePath As String, DoBackup As Boolean) As SaveImageResponse
-        If IO.Path.GetExtension(FilePath).Equals(FloppyImageFormats.PDI_EXTENSION, StringComparison.OrdinalIgnoreCase) Then
+        Dim Extension = IO.Path.GetExtension(FilePath)
+
+        If Extension.Equals(FloppyImageFormats.PDI_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
+            Extension.Equals(FloppyImageFormats.DCF_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
+            Extension.Equals(FloppyImageFormats.IMZ_EXTENSION, StringComparison.OrdinalIgnoreCase) Then
+
             MsgBox(My.Resources.Dialog_SaveNotSupported, MsgBoxStyle.Exclamation)
             Return SaveImageResponse.Cancelled
         End If

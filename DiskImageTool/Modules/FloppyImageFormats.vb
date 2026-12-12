@@ -4,6 +4,7 @@ Public NotInheritable Class FloppyImageFormats
 
     Public Const IMZ_EXTENSION As String = ".imz"
     Public Const PDI_EXTENSION As String = ".pdi"
+    Public Const DCF_EXTENSION As String = ".dcf"
 
     Private Shared ReadOnly _Formats As New Dictionary(Of FloppyImageType, FloppyImageFormatInfo) From {
         {FloppyImageType.BasicSectorImage, New FloppyImageFormatInfo(
@@ -50,20 +51,21 @@ Public NotInheritable Class FloppyImageFormats
 
     Private Shared ReadOnly _SectorAliases As SectorAlias() = {
         New SectorAlias(".img", Function() My.Resources.FloppyImageType_BasicSectorImage, True, True, False),
-        New SectorAlias(IMZ_EXTENSION, Function() My.Resources.FileType_IMZ, False, False, False),
+        New SectorAlias(".dsk", Function() My.Resources.FloppyImageType_BasicSectorImage, True, True, False),
+        New SectorAlias(DCF_EXTENSION, Function() My.Resources.FloppyImageType_DCF, False, False, False),
         New SectorAlias(PDI_EXTENSION, Function() My.Resources.FloppyImageType_PDI, False, False, False),
         New SectorAlias(".vfd", Function() My.Resources.FileType_VFD, True, False, True),
         New SectorAlias(".flp", Function() My.Resources.FileType_VFD, True, False, True),
-        New SectorAlias(".dsk", Function() My.Resources.FloppyImageType_BasicSectorImage, True, True, False)
+        New SectorAlias(IMZ_EXTENSION, Function() My.Resources.FileType_IMZ, False, False, False)
     }
 
     Private Shared ReadOnly _ByExtension As Dictionary(Of String, FloppyImageFormatInfo) = _Formats.Values.ToDictionary(Function(f) f.Extension, Function(f) f, StringComparer.OrdinalIgnoreCase)
 
     Public Shared ReadOnly AdvancedSectorFileExtensions As New List(Of String) From {
+        _Formats.Item(FloppyImageType.CP2Image).Extension,
         _Formats.Item(FloppyImageType.IMDImage).Extension,
         _Formats.Item(FloppyImageType.PSIImage).Extension,
-        _Formats.Item(FloppyImageType.TD0Image).Extension,
-        _Formats.Item(FloppyImageType.CP2Image).Extension}
+        _Formats.Item(FloppyImageType.TD0Image).Extension}
 
     Public Shared ReadOnly BitstreamFileExtensions As New List(Of String) From {
         _Formats.Item(FloppyImageType.D86FImage).Extension,

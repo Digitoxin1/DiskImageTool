@@ -2394,6 +2394,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to Disk Copy Fast.
+        '''</summary>
+        Friend ReadOnly Property FloppyImageType_DCF() As String
+            Get
+                Return ResourceManager.GetString("FloppyImageType_DCF", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to HxC HFE(v1).
         '''</summary>
         Friend ReadOnly Property FloppyImageType_HFE() As String

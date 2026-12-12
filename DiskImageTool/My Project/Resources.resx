@@ -3012,4 +3012,8 @@ Do you wish to overwrite?</value>
   <data name="Label_DTCVerify" xml:space="preserve">
     <value>DTC Verify</value>
   </data>
+  <data name="FloppyImageType_DCF" xml:space="preserve">
+    <value>Disk Copy Fast</value>
+    <comment>@Invariant</comment>
+  </data>
 </root>
