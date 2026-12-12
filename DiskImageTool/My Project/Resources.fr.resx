@@ -2525,4 +2525,7 @@ Voulez-vous écraser ?</value>
   <data name="Label_DTCVerify" xml:space="preserve">
     <value>DTC Vérifier</value>
   </data>
+  <data name="FileType_JapaneseImage" xml:space="preserve">
+    <value>Image sectorielle japonaise</value>
+  </data>
 </root>

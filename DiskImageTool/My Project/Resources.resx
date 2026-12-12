@@ -3016,4 +3016,7 @@ Do you wish to overwrite?</value>
     <value>Disk Copy Fast</value>
     <comment>@Invariant</comment>
   </data>
+  <data name="FileType_JapaneseImage" xml:space="preserve">
+    <value>Japanese Sector Image</value>
+  </data>
 </root>

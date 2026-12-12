@@ -2066,6 +2066,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to Japanese Sector Image.
+        '''</summary>
+        Friend ReadOnly Property FileType_JapaneseImage() As String
+            Get
+                Return ResourceManager.GetString("FileType_JapaneseImage", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to Sector Image.
         '''</summary>
         Friend ReadOnly Property FileType_SectorImage() As String

@@ -51,13 +51,15 @@ Public NotInheritable Class FloppyImageFormats
     }
 
     Private Shared ReadOnly _SectorAliases As SectorAlias() = {
-        New SectorAlias(".img", Function() My.Resources.FloppyImageType_BasicSectorImage, True, True, False),
-        New SectorAlias(".dsk", Function() My.Resources.FloppyImageType_BasicSectorImage, True, True, False),
-        New SectorAlias(DCF_EXTENSION, Function() My.Resources.FloppyImageType_DCF, False, False, False),
-        New SectorAlias(PDI_EXTENSION, Function() My.Resources.FloppyImageType_PDI, False, False, False),
-        New SectorAlias(".vfd", Function() My.Resources.FileType_VFD, True, False, True),
-        New SectorAlias(".flp", Function() My.Resources.FileType_VFD, True, False, True),
-        New SectorAlias(IMZ_EXTENSION, Function() My.Resources.FileType_IMZ, False, False, False)
+        New SectorAlias(".img", Function() My.Resources.FloppyImageType_BasicSectorImage, inFlux:=True, inSave:=True),
+        New SectorAlias(".dsk", Function() My.Resources.FloppyImageType_BasicSectorImage, inFlux:=True, inSave:=True),
+        New SectorAlias(DCF_EXTENSION, Function() My.Resources.FloppyImageType_DCF),
+        New SectorAlias(PDI_EXTENSION, Function() My.Resources.FloppyImageType_PDI),
+        New SectorAlias(".vfd", Function() My.Resources.FileType_VFD, inFlux:=True, inVfd:=True),
+        New SectorAlias(".flp", Function() My.Resources.FileType_VFD, inFlux:=True, inVfd:=True),
+        New SectorAlias(".2hd", Function() My.Resources.FileType_JapaneseImage, inFlux:=True, inJapanese:=True),
+        New SectorAlias(".hdm", Function() My.Resources.FileType_JapaneseImage, inFlux:=True, inJapanese:=True),
+        New SectorAlias(IMZ_EXTENSION, Function() My.Resources.FileType_IMZ)
     }
 
     Private Shared ReadOnly _ByExtension As Dictionary(Of String, FloppyImageFormatInfo) = _Formats.Values.ToDictionary(Function(f) f.Extension, Function(f) f, StringComparer.OrdinalIgnoreCase)
@@ -80,6 +82,7 @@ Public NotInheritable Class FloppyImageFormats
     Public Shared ReadOnly BasicSectorFileExtensionsFlux As New List(Of String)
     Public Shared ReadOnly BasicSectorFileExtensionsSave As New List(Of String)
     Public Shared ReadOnly VFDFileExtensions As New List(Of String)
+    Public Shared ReadOnly JapaneseFileExtensions As New List(Of String)
 
     Shared Sub New()
         InitExtensions()
@@ -134,6 +137,9 @@ Public NotInheritable Class FloppyImageFormats
             If SectorAlias.InVfd Then
                 VFDFileExtensions.Add(SectorAlias.Extension)
             End If
+            If SectorAlias.InJapanese Then
+                JapaneseFileExtensions.Add(SectorAlias.Extension)
+            End If
 
             AddBasicSectorExtension(SectorAlias.Extension, SectorAlias.Name)
         Next
@@ -172,14 +178,16 @@ Public NotInheritable Class FloppyImageFormats
         Public ReadOnly Property Extension As String
         Public ReadOnly Property Name As Func(Of String)
         Public ReadOnly Property InFlux As Boolean
+        Public ReadOnly Property InJapanese As Boolean
         Public ReadOnly Property InSave As Boolean
         Public ReadOnly Property InVfd As Boolean
-        Public Sub New(extension As String, name As Func(Of String), inFlux As Boolean, inSave As Boolean, inVfd As Boolean)
+        Public Sub New(extension As String, name As Func(Of String), Optional inFlux As Boolean = False, Optional inSave As Boolean = False, Optional inVfd As Boolean = False, Optional inJapanese As Boolean = False)
             Me.Extension = extension
             Me.Name = name
             Me.InFlux = inFlux
             Me.InSave = inSave
             Me.InVfd = inVfd
+            Me.InJapanese = inJapanese
         End Sub
     End Class
 End Class

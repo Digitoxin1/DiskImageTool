@@ -380,6 +380,7 @@ Module ImageIO
         FileFilter = FileDialogGetFilter(My.Resources.FileType_AllDiskImages, FloppyImageFormats.AllFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FloppyImageType_BasicSectorImage, FloppyImageFormats.BasicSectorFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FloppyImageType_DCF, FloppyImageFormats.DCF_EXTENSION)
+        FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FileType_JapaneseImage, FloppyImageFormats.JapaneseFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FloppyImageType_PDI, FloppyImageFormats.PDI_EXTENSION)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FileType_VFD, FloppyImageFormats.VFDFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FileType_IMZ, FloppyImageFormats.IMZ_EXTENSION)
@@ -410,6 +411,14 @@ Module ImageIO
         Dim imageGroup = ImageType.GetImageGroup()
 
         AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_FloppyDiskImage, FloppyImageFormats.BasicSectorFileExtensionsSave)
+
+        If DiskFormat = FloppyDiskFormat.Floppy2HD35 OrElse
+            DiskFormat = FloppyDiskFormat.Floppy2HD525 OrElse
+            FloppyImageFormats.JapaneseFileExtensions.Contains(FileExt, StringComparer.OrdinalIgnoreCase) Then
+
+            AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_JapaneseImage, FloppyImageFormats.JapaneseFileExtensions)
+        End If
+
         AppendFilterAndTrackIndex(Filter, FilterIndex, CurrentIndex, FileExt, My.Resources.FileType_VFD, FloppyImageFormats.VFDFileExtensions)
 
         For Each Item As FloppyDiskFormat In System.Enum.GetValues(GetType(FloppyDiskFormat))

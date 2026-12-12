@@ -2525,4 +2525,7 @@ Archivo de imagen: '{1}'
   <data name="Label_DTCVerify" xml:space="preserve">
     <value>DTC Verificar</value>
   </data>
+  <data name="FileType_JapaneseImage" xml:space="preserve">
+    <value>Imagen sectorial japonesa</value>
+  </data>
 </root>

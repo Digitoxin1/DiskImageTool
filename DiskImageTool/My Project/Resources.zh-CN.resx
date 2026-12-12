@@ -2525,4 +2525,7 @@ Flux 映像集：“{0}”
   <data name="Label_DTCVerify" xml:space="preserve">
     <value>DTC 校验</value>
   </data>
+  <data name="FileType_JapaneseImage" xml:space="preserve">
+    <value>日式扇区映像</value>
+  </data>
 </root>
