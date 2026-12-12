@@ -7,6 +7,7 @@ Imports DiskImageTool.HexView
 Partial Public Class HexViewRawForm
     Private ReadOnly _Changes As New Stack(Of RawUndoStep)
     Private ReadOnly _OriginalBitstreams As New Dictionary(Of TrackKey, BitArray)
+    Private ReadOnly _OriginalSurfaces As New Dictionary(Of TrackKey, BitArray)
     Private ReadOnly _RedoChanges As New Stack(Of RawUndoStep)
     Private ReadOnly _TrackCache As New Dictionary(Of TrackKey, CachedTrack)
     Private _TracksUpdated As Boolean = False
@@ -61,7 +62,11 @@ Partial Public Class HexViewRawForm
             Dim CurrentTail As BitArray = Nothing
             Dim Updated = ReplaceTailOnBits(Cached.Bitstream, Tail.BitIndex, Tail.Bits, CurrentTail)
             SetCachedBitstream(Tail.Track, Tail.Side, Updated)
-            Inverse.Add(New RawTrackTail(Tail.Track, Tail.Side, Tail.BitIndex, CurrentTail))
+            Dim CurrentSurfaceTail As BitArray = Nothing
+            ReplaceSurfaceTail(Tail.Track, Tail.Side, Tail.BitIndex, Tail.SurfaceBits, CurrentSurfaceTail)
+            Dim InverseTail = New RawTrackTail(Tail.Track, Tail.Side, Tail.BitIndex, CurrentTail)
+            InverseTail.SurfaceBits = CurrentSurfaceTail
+            Inverse.Add(InverseTail)
             If Tail.Track = _Track AndAlso Tail.Side = _Side Then
                 CurrentChanged = True
             End If
@@ -78,8 +83,8 @@ Partial Public Class HexViewRawForm
     End Sub
 
     ''' <summary>
-    ''' Commits staged edits by writing a clone of each undo-stack track's cached bitstream
-    ''' to the live track, then clearing the undo/redo stacks.
+    ''' Commits staged edits by writing each undo-stack track's cached bitstream and
+    ''' surface data to the live track, then clearing the undo/redo stacks.
     ''' </summary>
     Private Sub ApplyStagedChanges()
         Dim EditedTracks As New HashSet(Of TrackKey)
@@ -105,10 +110,22 @@ Partial Public Class HexViewRawForm
                 Continue For
             End If
 
-            If Not _OriginalBitstreams.ContainsKey(Key) Then
-                _OriginalBitstreams(Key) = CType(BT.Bitstream.Clone(), BitArray)
+            If Cached.Bitstream IsNot Nothing AndAlso Not BitArraysEqual(BT.Bitstream, Cached.Bitstream) Then
+                If Not _OriginalBitstreams.ContainsKey(Key) Then
+                    _OriginalBitstreams(Key) = CType(BT.Bitstream.Clone(), BitArray)
+                End If
+                BT.Bitstream = CType(Cached.Bitstream.Clone(), BitArray)
             End If
-            BT.Bitstream = CType(Cached.Bitstream.Clone(), BitArray)
+
+            If Cached.SurfaceReady Then
+                Dim NewSurface = SurfaceWithoutClearBits(Cached.SurfaceData)
+                If Not BitArraysEqual(BT.SurfaceData, NewSurface) Then
+                    If Not _OriginalSurfaces.ContainsKey(Key) Then
+                        _OriginalSurfaces(Key) = CloneSurfaceBits(BT.SurfaceData)
+                    End If
+                    _FloppyImage.SetTrackSurfaceData(Key.Track, Key.Side, NewSurface)
+                End If
+            End If
         Next
 
         _Changes.Clear()
@@ -401,6 +418,7 @@ Partial Public Class HexViewRawForm
         Dim Encoded = MFMEncodeBytes(Fill, GetPreviousDataBit(_Bitstream, BitIndex))
 
         SetWorkingBitstream(InsertBits(_Bitstream, BitIndex, Encoded))
+        InsertCachedSurface(_Track, _Side, BitIndex, Nothing, Encoded.Length)
         ApplyMFMSpliceClocks(_Bitstream, BitIndex, Encoded.Length)
         PushSplice(RawUndoKind.InsertBits, BitIndex, Encoded, SelectionStart, SelectionLength)
         FinishBitstreamEdit(SelectionStart, Count)
@@ -453,10 +471,14 @@ Partial Public Class HexViewRawForm
                 Dim OldTail As BitArray = Nothing
                 Dim Updated = ReplaceTailOnBits(Cached.Bitstream, BitIndex, NewTail, OldTail)
                 SetCachedBitstream(Track, Side, Updated)
+                Dim OldSurfaceTail As BitArray = Nothing
+                ReplaceSurfaceTail(Track, Side, BitIndex, ClearSurfaceTail(NewTail), OldSurfaceTail)
                 If Track = _Track AndAlso Side = _Side Then
                     CurrentChanged = True
                 End If
-                Tails.Add(New RawTrackTail(Track, Side, BitIndex, OldTail))
+                Dim TailRecord = New RawTrackTail(Track, Side, BitIndex, OldTail)
+                TailRecord.SurfaceBits = OldSurfaceTail
+                Tails.Add(TailRecord)
             End Sub)
 
         If Tails.Count = 0 Then
@@ -620,6 +642,7 @@ Partial Public Class HexViewRawForm
             Dim CurrentLength = HexBox1.SelectionLength
 
             SetWorkingBitstream(BitstreamAlign(_Bitstream, CUInt(Inverse)))
+            RotateCachedSurface(UndoStep.Track, UndoStep.Side, Inverse)
             Destination.Push(New RawUndoStep(RawUndoKind.RotateTrack, Inverse, Nothing, CurrentStart, CurrentLength, UndoStep.Track, UndoStep.Side))
             FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength)
             Exit Sub
@@ -629,18 +652,38 @@ Partial Public Class HexViewRawForm
             Dim CurrentTail As BitArray = Nothing
             Dim Updated = ReplaceTailOnBits(_Bitstream, UndoStep.BitIndex, UndoStep.Bits, CurrentTail)
             SetWorkingBitstream(Updated)
-            Destination.Push(New RawUndoStep(RawUndoKind.ReplaceTail, UndoStep.BitIndex, CurrentTail, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side))
+            Dim CurrentSurfaceTail As BitArray = Nothing
+            ReplaceSurfaceTail(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.SurfaceBits, CurrentSurfaceTail)
+            Dim InverseTail = New RawUndoStep(RawUndoKind.ReplaceTail, UndoStep.BitIndex, CurrentTail, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side)
+            InverseTail.SurfaceBits = CurrentSurfaceTail
+            Destination.Push(InverseTail)
+            FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength)
+            Exit Sub
+        End If
+
+        If UndoStep.Kind = RawUndoKind.WeakBits Then
+            EnsureWorkingSurface()
+            Dim CurrentSpan = CopyWrappedSpan(_SurfaceData, UndoStep.BitIndex, UndoStep.Bits.Length)
+            WriteWrappedSpan(_SurfaceData, UndoStep.BitIndex, UndoStep.Bits)
+            Destination.Push(New RawUndoStep(RawUndoKind.WeakBits, UndoStep.BitIndex, CurrentSpan, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side))
             FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength)
             Exit Sub
         End If
 
         If UndoStep.Kind = RawUndoKind.InsertBits Then
+            Dim RemovedSurface = CopyCachedSurfaceSpan(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.Bits.Length)
             SetWorkingBitstream(RemoveBits(_Bitstream, UndoStep.BitIndex, UndoStep.Bits.Length))
-            Destination.Push(New RawUndoStep(RawUndoKind.RemoveBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side))
+            RemoveCachedSurface(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.Bits.Length)
+            Dim InverseRemove = New RawUndoStep(RawUndoKind.RemoveBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side)
+            InverseRemove.SurfaceBits = RemovedSurface
+            Destination.Push(InverseRemove)
             ApplyMFMSpliceClocks(_Bitstream, UndoStep.BitIndex, 0)
         Else
             SetWorkingBitstream(InsertBits(_Bitstream, UndoStep.BitIndex, UndoStep.Bits))
-            Destination.Push(New RawUndoStep(RawUndoKind.InsertBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side))
+            InsertCachedSurface(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.SurfaceBits, UndoStep.Bits.Length)
+            Dim InverseInsert = New RawUndoStep(RawUndoKind.InsertBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side)
+            InverseInsert.SurfaceBits = CloneSurfaceBits(UndoStep.SurfaceBits)
+            Destination.Push(InverseInsert)
             ApplyMFMSpliceClocks(_Bitstream, UndoStep.BitIndex, UndoStep.Bits.Length)
         End If
 
@@ -659,12 +702,14 @@ Partial Public Class HexViewRawForm
     ''' <summary>
     ''' Pushes an insert or remove of a bit splice onto the undo stack for a later length-changing edit.
     ''' </summary>
-    Private Sub PushSplice(Kind As RawUndoKind, BitIndex As Integer, Bits As BitArray, SelectionStart As Long, SelectionLength As Long)
+    Private Sub PushSplice(Kind As RawUndoKind, BitIndex As Integer, Bits As BitArray, SelectionStart As Long, SelectionLength As Long, Optional SurfaceBits As BitArray = Nothing)
         Dim Cloned As BitArray = Nothing
         If Bits IsNot Nothing Then
             Cloned = CType(Bits.Clone(), BitArray)
         End If
-        _Changes.Push(New RawUndoStep(Kind, BitIndex, Cloned, SelectionStart, SelectionLength, _Track, _Side))
+        Dim UndoStep = New RawUndoStep(Kind, BitIndex, Cloned, SelectionStart, SelectionLength, _Track, _Side)
+        UndoStep.SurfaceBits = CloneSurfaceBits(SurfaceBits)
+        _Changes.Push(UndoStep)
         _RedoChanges.Clear()
         RefreshUndoButtons()
     End Sub
@@ -755,10 +800,12 @@ Partial Public Class HexViewRawForm
         Dim SelectionStart = HexBox1.SelectionStart
         Dim SelectionLength = HexBox1.SelectionLength
         Dim Removed = CopyBits(_Bitstream, BitIndex, BitCount)
+        Dim RemovedSurface = CopyCachedSurfaceSpan(_Track, _Side, BitIndex, BitCount)
 
         SetWorkingBitstream(RemoveBits(_Bitstream, BitIndex, BitCount))
+        RemoveCachedSurface(_Track, _Side, BitIndex, BitCount)
         ApplyMFMSpliceClocks(_Bitstream, BitIndex, 0)
-        PushSplice(RawUndoKind.RemoveBits, BitIndex, Removed, SelectionStart, SelectionLength)
+        PushSplice(RawUndoKind.RemoveBits, BitIndex, Removed, SelectionStart, SelectionLength, RemovedSurface)
         FinishBitstreamEdit(SelectionStart, 0)
     End Sub
 
@@ -786,9 +833,11 @@ Partial Public Class HexViewRawForm
         Dim SelectionLength = HexBox1.SelectionLength
         Dim OldTail As BitArray = Nothing
         Dim Updated = ReplaceTailOnBits(_Bitstream, BitIndex, NewTail, OldTail)
+        Dim OldSurfaceTail As BitArray = Nothing
+        ReplaceSurfaceTail(_Track, _Side, BitIndex, ClearSurfaceTail(NewTail), OldSurfaceTail)
 
         SetWorkingBitstream(Updated)
-        PushSplice(RawUndoKind.ReplaceTail, BitIndex, OldTail, SelectionStart, SelectionLength)
+        PushSplice(RawUndoKind.ReplaceTail, BitIndex, OldTail, SelectionStart, SelectionLength, OldSurfaceTail)
         FinishBitstreamEdit(SelectionStart, 0)
     End Sub
 
@@ -822,6 +871,7 @@ Partial Public Class HexViewRawForm
         Dim SelectionLength = HexBox1.SelectionLength
 
         SetWorkingBitstream(BitstreamAlign(_Bitstream, CUInt(Offset)))
+        RotateCachedSurface(_Track, _Side, Offset)
         PushSplice(RawUndoKind.RotateTrack, Offset, Nothing, SelectionStart, SelectionLength)
         FinishBitstreamEdit(0, 0)
     End Sub
@@ -1145,21 +1195,31 @@ Partial Public Class HexViewRawForm
     ''' only snapshotted when the undo stack is applied.
     ''' </summary>
     Private Sub HexViewRawForm_FormClosed(sender As Object, e As FormClosedEventArgs) Handles Me.FormClosed
-        If _OriginalBitstreams.Count = 0 Then
+        If _OriginalBitstreams.Count = 0 AndAlso _OriginalSurfaces.Count = 0 Then
             Exit Sub
         End If
 
         _FloppyImage.History.BatchEditMode = True
+        Dim BitstreamChanged = False
         For Each KVP In _OriginalBitstreams
             Dim BT = GetLiveTrack(KVP.Key.Track, KVP.Key.Side)
             If BT IsNot Nothing Then
                 BT.MFMData = New IBM_MFM_Track(BT.Bitstream)
                 _FloppyImage.History.AddBitstreamChange(KVP.Key.Track, KVP.Key.Side, KVP.Value, CType(BT.Bitstream.Clone(), BitArray))
+                BitstreamChanged = True
             End If
+        Next
+        For Each KVP In _OriginalSurfaces
+            Dim BT = GetLiveTrack(KVP.Key.Track, KVP.Key.Side)
+            Dim CurrentSurface As BitArray = Nothing
+            If BT IsNot Nothing Then
+                CurrentSurface = BT.SurfaceData
+            End If
+            _FloppyImage.History.AddSurfaceDataChange(KVP.Key.Track, KVP.Key.Side, KVP.Value, CurrentSurface)
         Next
         _FloppyImage.History.BatchEditMode = False
 
-        If TypeOf _FloppyImage Is MappedFloppyImage Then
+        If BitstreamChanged AndAlso TypeOf _FloppyImage Is MappedFloppyImage Then
             CType(_FloppyImage, MappedFloppyImage).RebuildSectorMap()
         End If
 
@@ -1178,6 +1238,7 @@ Partial Public Class HexViewRawForm
                 ApplyStagedChanges()
             Else
                 _OriginalBitstreams.Clear()
+                _OriginalSurfaces.Clear()
             End If
         End If
 
@@ -1203,6 +1264,14 @@ Partial Public Class HexViewRawForm
     Private Sub ToolStripToolsNormalizeAllTrackSizes_Click(sender As Object, e As EventArgs) Handles ToolStripToolsNormalizeAllTrackSizes.Click
         NormalizeAllTrackSizes()
     End Sub
+
+    Private Sub BtnSetWeakBits_Click(sender As Object, e As EventArgs) Handles BtnSetWeakBits.Click, ToolStripToolsSetWeakBits.Click
+        ApplyWeakBits(True)
+    End Sub
+
+    Private Sub BtnClearWeakBits_Click(sender As Object, e As EventArgs) Handles BtnClearWeakBits.Click, ToolStripToolsClearWeakBits.Click
+        ApplyWeakBits(False)
+    End Sub
 #End Region
 
 #Region "Helpers"
@@ -1213,6 +1282,7 @@ Partial Public Class HexViewRawForm
         RotateTrack
         ReplaceTail
         NormalizeAll
+        WeakBits
     End Enum
 
     Private Delegate Sub MfmTrackAction(Track As UShort, Side As Byte, LiveTrack As IBitstreamTrack)
@@ -1284,7 +1354,9 @@ Partial Public Class HexViewRawForm
 
         Cached = New CachedTrack With {
             .Bitstream = CType(LiveTrack.Bitstream.Clone(), BitArray),
-            .Offset = -1
+            .Offset = -1,
+            .SurfaceData = CloneSurface(LiveTrack.SurfaceData, LiveTrack.Bitstream.Length),
+            .SurfaceReady = True
         }
         _TrackCache(Key) = Cached
         Return Cached
@@ -1333,6 +1405,306 @@ Partial Public Class HexViewRawForm
     Private Sub SetWorkingBitstream(Bits As BitArray)
         SetCachedBitstream(_Track, _Side, Bits)
     End Sub
+
+    Private Sub ApplyWeakBits(Value As Boolean)
+        Dim StartBit As Integer
+        Dim BitCount As Integer
+        If Not TryGetSelectionBitSpan(StartBit, BitCount) Then
+            Exit Sub
+        End If
+
+        EnsureWorkingSurface()
+        If _SurfaceData Is Nothing OrElse _SurfaceData.Length = 0 Then
+            Exit Sub
+        End If
+
+        Dim Previous = CopyWrappedSpan(_SurfaceData, StartBit, BitCount)
+        FillWrappedSpan(_SurfaceData, StartBit, BitCount, Value)
+        PushSplice(RawUndoKind.WeakBits, StartBit, Previous, HexBox1.SelectionStart, HexBox1.SelectionLength)
+        FinishBitstreamEdit(HexBox1.SelectionStart, HexBox1.SelectionLength)
+    End Sub
+
+    Private Function BitArraysEqual(First As BitArray, Second As BitArray) As Boolean
+        If First Is Nothing AndAlso Second Is Nothing Then
+            Return True
+        End If
+        If First Is Nothing OrElse Second Is Nothing OrElse First.Length <> Second.Length Then
+            Return False
+        End If
+
+        For i = 0 To First.Length - 1
+            If First(i) <> Second(i) Then
+                Return False
+            End If
+        Next
+
+        Return True
+    End Function
+
+    Private Function ClearSurfaceTail(BitstreamTail As BitArray) As BitArray
+        If BitstreamTail Is Nothing OrElse BitstreamTail.Length = 0 Then
+            Return Nothing
+        End If
+
+        Return New BitArray(BitstreamTail.Length)
+    End Function
+
+    Private Function CloneSurface(Source As BitArray, Length As Integer) As BitArray
+        If Source Is Nothing Then
+            Return Nothing
+        End If
+
+        Dim Result As New BitArray(Math.Max(Length, 0))
+        Dim CopyLength = Math.Min(Source.Length, Result.Length)
+        For i = 0 To CopyLength - 1
+            Result(i) = Source(i)
+        Next
+
+        Return Result
+    End Function
+
+    Private Function CloneSurfaceBits(Source As BitArray) As BitArray
+        If Source Is Nothing Then
+            Return Nothing
+        End If
+
+        Return CType(Source.Clone(), BitArray)
+    End Function
+
+    Private Function CopyCachedSurfaceSpan(Track As UShort, Side As Byte, Index As Integer, Count As Integer) As BitArray
+        Dim Surface = GetCachedSurface(Track, Side)
+        If Surface Is Nothing OrElse Count <= 0 Then
+            Return Nothing
+        End If
+
+        Return CopyBits(Surface, Index, Count)
+    End Function
+
+    Private Function CopyWrappedSpan(Surface As BitArray, StartBit As Integer, Count As Integer) As BitArray
+        Dim Result As New BitArray(Count)
+        If Surface Is Nothing OrElse Surface.Length = 0 OrElse Count <= 0 Then
+            Return Result
+        End If
+
+        For i = 0 To Count - 1
+            Result(i) = Surface(WrapBitIndex(StartBit + i, Surface.Length))
+        Next
+
+        Return Result
+    End Function
+
+    Private Sub EnsureWorkingSurface()
+        If _Bitstream Is Nothing Then
+            Exit Sub
+        End If
+        If _SurfaceData IsNot Nothing AndAlso _SurfaceData.Length = _Bitstream.Length Then
+            Exit Sub
+        End If
+
+        Dim Surface = CloneSurface(_SurfaceData, _Bitstream.Length)
+        If Surface Is Nothing Then
+            Surface = New BitArray(_Bitstream.Length)
+        End If
+        SetCachedSurface(_Track, _Side, Surface)
+    End Sub
+
+    Private Sub FillWrappedSpan(Surface As BitArray, StartBit As Integer, Count As Integer, Value As Boolean)
+        If Surface Is Nothing OrElse Surface.Length = 0 OrElse Count <= 0 Then
+            Exit Sub
+        End If
+
+        For i = 0 To Count - 1
+            Surface(WrapBitIndex(StartBit + i, Surface.Length)) = Value
+        Next
+    End Sub
+
+    Private Function GetCachedSurface(Track As UShort, Side As Byte) As BitArray
+        Dim Cached As CachedTrack = Nothing
+        If _TrackCache.TryGetValue(New TrackKey(Track, Side), Cached) AndAlso Cached.SurfaceReady Then
+            Return Cached.SurfaceData
+        End If
+
+        Return Nothing
+    End Function
+
+    Private Function HasSetSurfaceBit(Surface As BitArray) As Boolean
+        If Surface Is Nothing Then
+            Return False
+        End If
+
+        For i = 0 To Surface.Length - 1
+            If Surface(i) Then
+                Return True
+            End If
+        Next
+
+        Return False
+    End Function
+
+    Private Sub InsertCachedSurface(Track As UShort, Side As Byte, Index As Integer, SurfaceBits As BitArray, FallbackLength As Integer)
+        Dim Surface = GetCachedSurface(Track, Side)
+        If Surface Is Nothing Then
+            Exit Sub
+        End If
+
+        Dim ToInsert As BitArray
+        If SurfaceBits IsNot Nothing Then
+            ToInsert = SurfaceBits
+        ElseIf FallbackLength > 0 Then
+            ToInsert = New BitArray(FallbackLength)
+        Else
+            Exit Sub
+        End If
+
+        SetCachedSurface(Track, Side, InsertBits(Surface, Index, ToInsert))
+    End Sub
+
+    Private Sub RefreshWeakBitMenuItems()
+        Dim Available = _FloppyImage IsNot Nothing AndAlso _FloppyImage.HasWeakBitsSupport AndAlso
+            (_TrackType = BitstreamTrackType.MFM OrElse _TrackType = BitstreamTrackType.FM) AndAlso
+            _Bitstream IsNot Nothing
+
+        ToolStripSeparatorWeakBits.Visible = Available
+        ToolStripSeparatorWeakBitsContext.Visible = Available
+        ToolStripToolsSetWeakBits.Visible = Available
+        ToolStripToolsClearWeakBits.Visible = Available
+        BtnSetWeakBits.Visible = Available
+        BtnClearWeakBits.Visible = Available
+
+        Dim SetEnabled = False
+        Dim ClearEnabled = False
+        If Available Then
+            Dim StartBit As Integer
+            Dim BitCount As Integer
+            If TryGetSelectionBitSpan(StartBit, BitCount) Then
+                Dim AnySet = False
+                Dim AnyClear = False
+                For i = 0 To BitCount - 1
+                    If SurfaceBit(_SurfaceData, StartBit + i) Then
+                        AnySet = True
+                    Else
+                        AnyClear = True
+                    End If
+                    If AnySet AndAlso AnyClear Then
+                        Exit For
+                    End If
+                Next
+                SetEnabled = AnyClear
+                ClearEnabled = AnySet
+            End If
+        End If
+
+        ToolStripToolsSetWeakBits.Enabled = SetEnabled
+        BtnSetWeakBits.Enabled = SetEnabled
+        ToolStripToolsClearWeakBits.Enabled = ClearEnabled
+        BtnClearWeakBits.Enabled = ClearEnabled
+    End Sub
+
+    Private Sub RemoveCachedSurface(Track As UShort, Side As Byte, Index As Integer, Count As Integer)
+        Dim Surface = GetCachedSurface(Track, Side)
+        If Surface Is Nothing OrElse Count <= 0 Then
+            Exit Sub
+        End If
+
+        SetCachedSurface(Track, Side, RemoveBits(Surface, Index, Count))
+    End Sub
+
+    Private Sub ReplaceSurfaceTail(Track As UShort, Side As Byte, BitIndex As Integer, NewTail As BitArray, ByRef OldTail As BitArray)
+        OldTail = Nothing
+        Dim Surface = GetCachedSurface(Track, Side)
+        If Surface Is Nothing Then
+            Exit Sub
+        End If
+
+        Dim TailLength = Surface.Length - BitIndex
+        If TailLength < 0 Then
+            TailLength = 0
+        End If
+        OldTail = CopyBits(Surface, BitIndex, TailLength)
+
+        Dim Result = RemoveBits(Surface, BitIndex, TailLength)
+        If NewTail IsNot Nothing AndAlso NewTail.Length > 0 Then
+            Result = InsertBits(Result, BitIndex, NewTail)
+        End If
+        SetCachedSurface(Track, Side, Result)
+    End Sub
+
+    Private Sub RotateCachedSurface(Track As UShort, Side As Byte, Offset As Integer)
+        Dim Surface = GetCachedSurface(Track, Side)
+        If Surface Is Nothing OrElse Offset <= 0 Then
+            Exit Sub
+        End If
+
+        SetCachedSurface(Track, Side, BitstreamAlign(Surface, CUInt(Offset)))
+    End Sub
+
+    Private Sub SetCachedSurface(Track As UShort, Side As Byte, Surface As BitArray)
+        Dim Cached As CachedTrack = Nothing
+        If Not _TrackCache.TryGetValue(New TrackKey(Track, Side), Cached) Then
+            Exit Sub
+        End If
+
+        Cached.SurfaceData = Surface
+        Cached.SurfaceReady = True
+        If Track = _Track AndAlso Side = _Side Then
+            _SurfaceData = Surface
+        End If
+    End Sub
+
+    Private Function SurfaceBit(Surface As BitArray, Index As Integer) As Boolean
+        If Surface Is Nothing OrElse Surface.Length = 0 Then
+            Return False
+        End If
+
+        Return Surface(WrapBitIndex(Index, Surface.Length))
+    End Function
+
+    Private Function SurfaceWithoutClearBits(Surface As BitArray) As BitArray
+        If Not HasSetSurfaceBit(Surface) Then
+            Return Nothing
+        End If
+
+        Return CType(Surface.Clone(), BitArray)
+    End Function
+
+    Private Function TryGetSelectionBitSpan(ByRef StartBit As Integer, ByRef BitCount As Integer) As Boolean
+        StartBit = 0
+        BitCount = 0
+        If _Bitstream Is Nothing OrElse _Bitstream.Length = 0 OrElse _CurrentTrackData Is Nothing Then
+            Return False
+        End If
+        If HexBox1.SelectionLength <= 0 Then
+            Return False
+        End If
+
+        BitCount = CInt(HexBox1.SelectionLength) * 16
+        StartBit = WrapBitIndex(CInt(HexBox1.SelectionStart) * 16 + _CurrentTrackData.Offset, _Bitstream.Length)
+        Return True
+    End Function
+
+    Private Function WrapBitIndex(Index As Integer, Length As Integer) As Integer
+        If Length <= 0 Then
+            Return 0
+        End If
+
+        Dim Wrapped = Index Mod Length
+        If Wrapped < 0 Then
+            Wrapped += Length
+        End If
+
+        Return Wrapped
+    End Function
+
+    Private Sub WriteWrappedSpan(Surface As BitArray, StartBit As Integer, Values As BitArray)
+        If Surface Is Nothing OrElse Surface.Length = 0 OrElse Values Is Nothing Then
+            Exit Sub
+        End If
+
+        For i = 0 To Values.Length - 1
+            Surface(WrapBitIndex(StartBit + i, Surface.Length)) = Values(i)
+        Next
+    End Sub
+
     ''' <summary>
     ''' Loads the given track from the visited-track cache, updating the combo if needed,
     ''' without prompting to commit.
@@ -1402,6 +1774,8 @@ Partial Public Class HexViewRawForm
     Private Class CachedTrack
         Public Property Bitstream As BitArray
         Public Property Offset As Integer
+        Public Property SurfaceData As BitArray
+        Public Property SurfaceReady As Boolean
     End Class
 
     ''' <summary>
@@ -1433,6 +1807,7 @@ Partial Public Class HexViewRawForm
         Public Property BitIndex As Integer
         Public Property Bits As BitArray
         Public Property Side As Byte
+        Public Property SurfaceBits As BitArray
         Public Property Track As UShort
     End Class
 
@@ -1465,6 +1840,7 @@ Partial Public Class HexViewRawForm
         Public Property BitIndex As Integer
         Public Property Bits As BitArray
         Public Property Kind As RawUndoKind
+        Public Property SurfaceBits As BitArray
         Public Property Overwrites As List(Of RawHexChange)
         Public Property SelectionLength As Long
         Public Property SelectionStart As Long

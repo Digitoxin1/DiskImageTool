@@ -123,6 +123,23 @@ Namespace DiskImage
             RaiseEvent DataChanged(Me, EventArgs.Empty)
         End Sub
 
+        Public Sub AddSurfaceDataChange(Track As UShort, Side As Byte, OriginalSurface As BitArray, NewSurface As BitArray)
+            If Not _Enabled Then Exit Sub
+            If _IgnoreChange Then Exit Sub
+
+            Dim Offset = (CUInt(Track) << 8) Or Side
+            Dim DataChange As New DataChange(DataChangeType.SurfaceData, Offset, CloneBits(OriginalSurface), CloneBits(NewSurface))
+
+            If _BatchEditMode Then
+                _PendingChanges.Add(DataChange)
+            Else
+                _Changes.Push({DataChange})
+                _RedoChanges.Clear()
+            End If
+
+            RaiseEvent DataChanged(Me, EventArgs.Empty)
+        End Sub
+
         Public Function CommitImageFields(Changes As IEnumerable(Of ImageFieldChange)) As Boolean
             If Not _Enabled OrElse _IgnoreChange OrElse Changes Is Nothing Then
                 Return False
@@ -178,6 +195,9 @@ Namespace DiskImage
                         ApplyBitstreamChange(Item.Offset, Item.NewValue)
                         AddBitstreamChange(TrackFromOffset(Item.Offset), SideFromOffset(Item.Offset), Item.OriginalValue, Item.NewValue)
                         HasBitstreamChange = True
+                    ElseIf Item.Type = DataChangeType.SurfaceData Then
+                        ApplySurfaceChange(Item.Offset, Item.NewValue)
+                        AddSurfaceDataChange(TrackFromOffset(Item.Offset), SideFromOffset(Item.Offset), SurfaceFromValue(Item.OriginalValue), SurfaceFromValue(Item.NewValue))
                     ElseIf Item.Type = DataChangeType.ImageField Then
                         ApplyImageField(Item.ImageField, True)
                         RecordImageField(Item.ImageField)
@@ -208,6 +228,8 @@ Namespace DiskImage
                 ElseIf Item.Type = DataChangeType.Bitstream Then
                     ApplyBitstreamChange(Item.Offset, Item.NewValue)
                     HasBitstreamChange = True
+                ElseIf Item.Type = DataChangeType.SurfaceData Then
+                    ApplySurfaceChange(Item.Offset, Item.NewValue)
                 ElseIf Item.Type = DataChangeType.ImageField Then
                     ApplyImageField(Item.ImageField, True)
                 End If
@@ -229,6 +251,8 @@ Namespace DiskImage
                 ElseIf Item.Type = DataChangeType.Bitstream Then
                     ApplyBitstreamChange(Item.Offset, Item.OriginalValue)
                     HasBitstreamChange = True
+                ElseIf Item.Type = DataChangeType.SurfaceData Then
+                    ApplySurfaceChange(Item.Offset, Item.OriginalValue)
                 ElseIf Item.Type = DataChangeType.ImageField Then
                     ApplyImageField(Item.ImageField, False)
                 End If
@@ -269,6 +293,26 @@ Namespace DiskImage
         Private Sub ApplyBitstreamChange(Offset As UInteger, Bits As Object)
             _FloppyImage.SetTrackBitstream(TrackFromOffset(Offset), SideFromOffset(Offset), DirectCast(Bits, BitArray))
         End Sub
+
+        Private Sub ApplySurfaceChange(Offset As UInteger, Surface As Object)
+            _FloppyImage.SetTrackSurfaceData(TrackFromOffset(Offset), SideFromOffset(Offset), SurfaceFromValue(Surface))
+        End Sub
+
+        Private Shared Function CloneBits(Bits As BitArray) As BitArray
+            If Bits Is Nothing Then
+                Return Nothing
+            End If
+
+            Return CType(Bits.Clone(), BitArray)
+        End Function
+
+        Private Shared Function SurfaceFromValue(Value As Object) As BitArray
+            If Value Is Nothing Then
+                Return Nothing
+            End If
+
+            Return DirectCast(Value, BitArray)
+        End Function
 
         Private Shared Function TrackFromOffset(Offset As UInteger) As UShort
             Return CUShort(Offset >> 8)

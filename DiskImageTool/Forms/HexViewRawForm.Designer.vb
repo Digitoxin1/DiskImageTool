@@ -41,6 +41,9 @@ Partial Class HexViewRawForm
         Me.ToolStripSeparator9 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripToolsNormalizeTrackSize = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripToolsNormalizeAllTrackSizes = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparatorWeakBits = New System.Windows.Forms.ToolStripSeparator()
+        Me.ToolStripToolsSetWeakBits = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripToolsClearWeakBits = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator4 = New System.Windows.Forms.ToolStripSeparator()
         Me.ToolStripStatusExactBitCount = New System.Windows.Forms.ToolStripStatusLabel()
         Me.DataGridDataInspector = New System.Windows.Forms.DataGridView()
@@ -86,6 +89,9 @@ Partial Class HexViewRawForm
         Me.BtnRotateTrack = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripSeparator10 = New System.Windows.Forms.ToolStripSeparator()
         Me.BtnNormalizeTrackSize = New System.Windows.Forms.ToolStripMenuItem()
+        Me.ToolStripSeparatorWeakBitsContext = New System.Windows.Forms.ToolStripSeparator()
+        Me.BtnSetWeakBits = New System.Windows.Forms.ToolStripMenuItem()
+        Me.BtnClearWeakBits = New System.Windows.Forms.ToolStripMenuItem()
         Me.ToolStripBtnCopyText = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripBtnCopyHex = New System.Windows.Forms.ToolStripButton()
         Me.ToolStripBtnCopyHexFormatted = New System.Windows.Forms.ToolStripButton()
@@ -186,7 +192,7 @@ Partial Class HexViewRawForm
         '
         Me.ToolStripDropDownTools.AutoToolTip = False
         Me.ToolStripDropDownTools.DisplayStyle = System.Windows.Forms.ToolStripItemDisplayStyle.Text
-        Me.ToolStripDropDownTools.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripToolsInsertBytes, Me.ToolStripToolsDeleteBytes, Me.ToolStripSeparator7, Me.ToolStripToolsRemoveSplice, Me.ToolStripToolsRotateTrack, Me.ToolStripSeparator9, Me.ToolStripToolsNormalizeTrackSize, Me.ToolStripToolsNormalizeAllTrackSizes})
+        Me.ToolStripDropDownTools.DropDownItems.AddRange(New System.Windows.Forms.ToolStripItem() {Me.ToolStripToolsInsertBytes, Me.ToolStripToolsDeleteBytes, Me.ToolStripSeparator7, Me.ToolStripToolsRemoveSplice, Me.ToolStripToolsRotateTrack, Me.ToolStripSeparator9, Me.ToolStripToolsNormalizeTrackSize, Me.ToolStripToolsNormalizeAllTrackSizes, Me.ToolStripSeparatorWeakBits, Me.ToolStripToolsSetWeakBits, Me.ToolStripToolsClearWeakBits})
         Me.ToolStripDropDownTools.Image = CType(resources.GetObject("ToolStripDropDownTools.Image"), System.Drawing.Image)
         Me.ToolStripDropDownTools.ImageTransparentColor = System.Drawing.Color.Magenta
         Me.ToolStripDropDownTools.Name = "ToolStripDropDownTools"
@@ -238,6 +244,26 @@ Partial Class HexViewRawForm
         Me.ToolStripToolsNormalizeAllTrackSizes.Name = "ToolStripToolsNormalizeAllTrackSizes"
         Me.ToolStripToolsNormalizeAllTrackSizes.Size = New System.Drawing.Size(220, 22)
         Me.ToolStripToolsNormalizeAllTrackSizes.Text = "{Normalize All Track Sizes}"
+        '
+        'ToolStripSeparatorWeakBits
+        '
+        Me.ToolStripSeparatorWeakBits.Name = "ToolStripSeparatorWeakBits"
+        Me.ToolStripSeparatorWeakBits.Size = New System.Drawing.Size(190, 6)
+        Me.ToolStripSeparatorWeakBits.Visible = False
+        '
+        'ToolStripToolsSetWeakBits
+        '
+        Me.ToolStripToolsSetWeakBits.Name = "ToolStripToolsSetWeakBits"
+        Me.ToolStripToolsSetWeakBits.Size = New System.Drawing.Size(220, 22)
+        Me.ToolStripToolsSetWeakBits.Text = "{Set Weak Bits}"
+        Me.ToolStripToolsSetWeakBits.Visible = False
+        '
+        'ToolStripToolsClearWeakBits
+        '
+        Me.ToolStripToolsClearWeakBits.Name = "ToolStripToolsClearWeakBits"
+        Me.ToolStripToolsClearWeakBits.Size = New System.Drawing.Size(220, 22)
+        Me.ToolStripToolsClearWeakBits.Text = "{Clear Weak Bits}"
+        Me.ToolStripToolsClearWeakBits.Visible = False
         '
         'ToolStripSeparator4
         '
@@ -396,7 +422,7 @@ Partial Class HexViewRawForm
         '
         'ContextMenuStrip1
         '
-        Me.ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.BtnCopyHex, Me.BtnCopyText, Me.BtnCopyHexFormatted, Me.BtnCopyEncoded, Me.BtnPaste, Me.BtnExport, ToolStripSeparator2, Me.BtnFind, Me.BtnFindNext, Me.ToolStripMenuItem1, Me.BtnDelete, Me.BtnFill4E, Me.BtnFill, Me.ToolStripSeparatorFill, Me.BtnSelectAll, Me.BtnSelectRegion, Me.BtnSelectSector, Me.BtnSelectData, Me.ToolStripSeparator1, Me.BtnAdjustOffset, Me.ToolStripSeparatorGapBytes, Me.BtnInsertBytes, Me.BtnDeleteBytes, Me.ToolStripSeparator11, Me.BtnRemoveSplice, Me.BtnRotateTrack, Me.ToolStripSeparator10, Me.BtnNormalizeTrackSize})
+        Me.ContextMenuStrip1.Items.AddRange(New System.Windows.Forms.ToolStripItem() {Me.BtnCopyHex, Me.BtnCopyText, Me.BtnCopyHexFormatted, Me.BtnCopyEncoded, Me.BtnPaste, Me.BtnExport, ToolStripSeparator2, Me.BtnFind, Me.BtnFindNext, Me.ToolStripMenuItem1, Me.BtnDelete, Me.BtnFill4E, Me.BtnFill, Me.ToolStripSeparatorFill, Me.BtnSelectAll, Me.BtnSelectRegion, Me.BtnSelectSector, Me.BtnSelectData, Me.ToolStripSeparator1, Me.BtnAdjustOffset, Me.ToolStripSeparatorGapBytes, Me.BtnInsertBytes, Me.BtnDeleteBytes, Me.ToolStripSeparator11, Me.BtnRemoveSplice, Me.BtnRotateTrack, Me.ToolStripSeparator10, Me.BtnNormalizeTrackSize, Me.ToolStripSeparatorWeakBitsContext, Me.BtnSetWeakBits, Me.BtnClearWeakBits})
         Me.ContextMenuStrip1.Name = "ContextMenuStrip1"
         Me.ContextMenuStrip1.Size = New System.Drawing.Size(266, 508)
         '
@@ -580,6 +606,26 @@ Partial Class HexViewRawForm
         Me.BtnNormalizeTrackSize.Name = "BtnNormalizeTrackSize"
         Me.BtnNormalizeTrackSize.Size = New System.Drawing.Size(265, 22)
         Me.BtnNormalizeTrackSize.Text = "{Normalize Track Size}"
+        '
+        'ToolStripSeparatorWeakBitsContext
+        '
+        Me.ToolStripSeparatorWeakBitsContext.Name = "ToolStripSeparatorWeakBitsContext"
+        Me.ToolStripSeparatorWeakBitsContext.Size = New System.Drawing.Size(262, 6)
+        Me.ToolStripSeparatorWeakBitsContext.Visible = False
+        '
+        'BtnSetWeakBits
+        '
+        Me.BtnSetWeakBits.Name = "BtnSetWeakBits"
+        Me.BtnSetWeakBits.Size = New System.Drawing.Size(265, 22)
+        Me.BtnSetWeakBits.Text = "{Set Weak Bits}"
+        Me.BtnSetWeakBits.Visible = False
+        '
+        'BtnClearWeakBits
+        '
+        Me.BtnClearWeakBits.Name = "BtnClearWeakBits"
+        Me.BtnClearWeakBits.Size = New System.Drawing.Size(265, 22)
+        Me.BtnClearWeakBits.Text = "{Clear Weak Bits}"
+        Me.BtnClearWeakBits.Visible = False
         '
         'ToolStripBtnCopyText
         '
@@ -921,4 +967,10 @@ Partial Class HexViewRawForm
     Friend WithEvents ToolStripToolsNormalizeAllTrackSizes As ToolStripMenuItem
     Friend WithEvents ToolStripSeparator11 As ToolStripSeparator
     Friend WithEvents ToolStripSeparator10 As ToolStripSeparator
+    Friend WithEvents ToolStripSeparatorWeakBits As ToolStripSeparator
+    Friend WithEvents ToolStripToolsSetWeakBits As ToolStripMenuItem
+    Friend WithEvents ToolStripToolsClearWeakBits As ToolStripMenuItem
+    Friend WithEvents ToolStripSeparatorWeakBitsContext As ToolStripSeparator
+    Friend WithEvents BtnSetWeakBits As ToolStripMenuItem
+    Friend WithEvents BtnClearWeakBits As ToolStripMenuItem
 End Class

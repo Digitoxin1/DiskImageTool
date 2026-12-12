@@ -64,11 +64,54 @@ Namespace ImageFormats.PRI
             End Using
         End Function
 
+        Public Overrides Function SetTrackSurfaceData(Track As UShort, Side As Byte, SurfaceData As BitArray) As Boolean
+            Dim BitstreamTrack = _Image.GetTrack(CByte(Track * _Image.TrackStep), Side)
+            If BitstreamTrack Is Nothing Then
+                Return False
+            End If
+
+            If SurfaceData Is Nothing Then
+                BitstreamTrack.SurfaceData = Nothing
+            Else
+                BitstreamTrack.SurfaceData = CType(SurfaceData.Clone(), BitArray)
+            End If
+
+            _Image.SetHasWeakBits(AnyTrackHasWeakBits())
+            Return True
+        End Function
+
         Public Sub SetImageField(IsTrackField As Boolean, Track As UShort, Side As Byte, Sector As UShort, FieldId As UShort, Value As Object) Implements IImageFieldSource.SetImageField
             If Not IsTrackField AndAlso CType(FieldId, PRIImageField) = PRIImageField.Comment AndAlso TypeOf Value Is String Then
                 _Image.Comment = CStr(Value)
             End If
         End Sub
+
+        Private Function AnyTrackHasWeakBits() As Boolean
+            For Track = 0 To _Image.TrackCount - 1
+                For Side = 0 To _Image.SideCount - 1
+                    Dim BitstreamTrack = _Image.GetTrack(CByte(Track), CByte(Side))
+                    If BitstreamTrack IsNot Nothing AndAlso HasSetSurfaceBit(BitstreamTrack.SurfaceData) Then
+                        Return True
+                    End If
+                Next
+            Next
+
+            Return False
+        End Function
+
+        Private Shared Function HasSetSurfaceBit(Surface As BitArray) As Boolean
+            If Surface Is Nothing Then
+                Return False
+            End If
+
+            For i = 0 To Surface.Length - 1
+                If Surface(i) Then
+                    Return True
+                End If
+            Next
+
+            Return False
+        End Function
 
         Public Function UpdateProperties(Comment As String) As Boolean
             Dim OriginalComment = If(_Image.Comment, "")

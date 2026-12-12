@@ -36,6 +36,10 @@ Namespace ImageFormats.PRI
             End Get
         End Property
 
+        Public Sub SetHasWeakBits(Value As Boolean)
+            _HasWeakBits = Value
+        End Sub
+
         Public Property Header As PRIFileHeader
 
         Public Overloads ReadOnly Property SideCount As Byte Implements IBitstreamImage.SideCount

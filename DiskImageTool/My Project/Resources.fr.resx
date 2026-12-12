@@ -1988,6 +1988,9 @@ Voulez-vous écraser ?</value>
   <data name="Menu_ClearRecent" xml:space="preserve">
     <value>Effacer les récents</value>
   </data>
+  <data name="Menu_ClearWeakBits" xml:space="preserve">
+    <value>Effacer les bits faibles</value>
+  </data>
   <data name="Menu_Close" xml:space="preserve">
     <value>&amp;Fermer</value>
   </data>
@@ -2179,6 +2182,9 @@ Voulez-vous écraser ?</value>
   </data>
   <data name="Menu_SelectTrack" xml:space="preserve">
     <value>Sélectionner la &amp;piste</value>
+  </data>
+  <data name="Menu_SetWeakBits" xml:space="preserve">
+    <value>Définir les bits faibles</value>
   </data>
   <data name="Menu_SystemDefault" xml:space="preserve">
     <value>Langue système</value>

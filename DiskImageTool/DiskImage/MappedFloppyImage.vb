@@ -256,6 +256,10 @@ Namespace DiskImage
             Return True
         End Function
 
+        Public Overridable Function SetTrackSurfaceData(Track As UShort, Side As Byte, SurfaceData As BitArray) As Boolean Implements IFloppyImage.SetTrackSurfaceData
+            Return False
+        End Function
+
         Public Overridable Function SaveToFile(FilePath As String) As Boolean Implements IFloppyImage.SaveToFile
             Return _Image.Export(FilePath)
         End Function

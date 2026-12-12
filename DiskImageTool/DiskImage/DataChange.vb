@@ -4,6 +4,7 @@
         Size
         Bitstream
         ImageField
+        SurfaceData
     End Enum
 
     Public Class ImageFieldChange

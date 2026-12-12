@@ -1988,6 +1988,9 @@ Möchten Sie ihn überschreiben?</value>
   <data name="Menu_ClearRecent" xml:space="preserve">
     <value>Zuletzt verwendete löschen</value>
   </data>
+  <data name="Menu_ClearWeakBits" xml:space="preserve">
+    <value>Schwache Bits löschen</value>
+  </data>
   <data name="Menu_Close" xml:space="preserve">
     <value>&amp;Schließen</value>
   </data>
@@ -2179,6 +2182,9 @@ Möchten Sie ihn überschreiben?</value>
   </data>
   <data name="Menu_SelectTrack" xml:space="preserve">
     <value>Spu&amp;r auswählen</value>
+  </data>
+  <data name="Menu_SetWeakBits" xml:space="preserve">
+    <value>Schwache Bits setzen</value>
   </data>
   <data name="Menu_SystemDefault" xml:space="preserve">
     <value>Systemstandard</value>

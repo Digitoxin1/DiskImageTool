@@ -2264,6 +2264,9 @@ Do you wish to overwrite?</value>
   <data name="Menu_ClearRecent" xml:space="preserve">
     <value>Clear Recent</value>
   </data>
+  <data name="Menu_ClearWeakBits" xml:space="preserve">
+    <value>Clear Weak Bits</value>
+  </data>
   <data name="Menu_Close" xml:space="preserve">
     <value>&amp;Close</value>
   </data>
@@ -2463,6 +2466,9 @@ Do you wish to overwrite?</value>
   </data>
   <data name="Menu_SelectTrack" xml:space="preserve">
     <value>Select T&amp;rack</value>
+  </data>
+  <data name="Menu_SetWeakBits" xml:space="preserve">
+    <value>Set Weak Bits</value>
   </data>
   <data name="Menu_SystemDefault" xml:space="preserve">
     <value>System Default</value>

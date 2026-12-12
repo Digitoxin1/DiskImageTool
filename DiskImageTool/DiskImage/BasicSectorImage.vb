@@ -258,6 +258,10 @@
             Return False
         End Function
 
+        Public Function SetTrackSurfaceData(Track As UShort, Side As Byte, SurfaceData As BitArray) As Boolean Implements IFloppyImage.SetTrackSurfaceData
+            Return False
+        End Function
+
         Private ReadOnly Property IFloppyImage_AdditionalTracks As HashSet(Of UShort) Implements IFloppyImage.AdditionalTracks
             Get
                 Return _AdditionalTracks

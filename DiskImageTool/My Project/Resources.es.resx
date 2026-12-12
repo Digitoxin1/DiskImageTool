@@ -1988,6 +1988,9 @@ Archivo de imagen: '{1}'
   <data name="Menu_ClearRecent" xml:space="preserve">
     <value>Borrar recientes</value>
   </data>
+  <data name="Menu_ClearWeakBits" xml:space="preserve">
+    <value>Borrar bits débiles</value>
+  </data>
   <data name="Menu_Close" xml:space="preserve">
     <value>&amp;Cerrar</value>
   </data>
@@ -2179,6 +2182,9 @@ Archivo de imagen: '{1}'
   </data>
   <data name="Menu_SelectTrack" xml:space="preserve">
     <value>Seleccionar pis&amp;ta</value>
+  </data>
+  <data name="Menu_SetWeakBits" xml:space="preserve">
+    <value>Establecer bits débiles</value>
   </data>
   <data name="Menu_SystemDefault" xml:space="preserve">
     <value>Predeterminado del sistema</value>

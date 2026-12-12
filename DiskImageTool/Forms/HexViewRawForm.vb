@@ -103,6 +103,8 @@ Partial Public Class HexViewRawForm
         BtnPaste.Text = My.Resources.Menu_PasteOver
         BtnRemoveSplice.Text = My.Resources.Menu_RemoveSplice
         BtnRotateTrack.Text = My.Resources.Menu_RotateTrack
+        BtnSetWeakBits.Text = My.Resources.Menu_SetWeakBits
+        BtnClearWeakBits.Text = My.Resources.Menu_ClearWeakBits
         BtnSelectAll.Text = My.Resources.Menu_SelectAll
         BtnSelectData.Text = My.Resources.Menu_SelectData
         BtnSelectRegion.Text = My.Resources.Menu_SelectRegion
@@ -137,6 +139,8 @@ Partial Public Class HexViewRawForm
         ToolStripToolsNormalizeAllTrackSizes.Text = My.Resources.Menu_NormalizeAllTrackSizes
         ToolStripToolsRemoveSplice.Text = My.Resources.Menu_RemoveSplice
         ToolStripToolsRotateTrack.Text = My.Resources.Menu_RotateTrack
+        ToolStripToolsSetWeakBits.Text = My.Resources.Menu_SetWeakBits
+        ToolStripToolsClearWeakBits.Text = My.Resources.Menu_ClearWeakBits
     End Sub
 
     <DllImport("user32.dll", SetLastError:=True)>
@@ -774,7 +778,7 @@ Partial Public Class HexViewRawForm
             _IgnoreEvent = True
             NumericBitOffset.Value = TrackData.Offset
             _IgnoreEvent = False
-            _SurfaceData = MFMTrack.SurfaceData
+            _SurfaceData = Cached.SurfaceData
 
             ReloadFromWorkingBitstream(KeepGridLocation)
         Else
@@ -1095,6 +1099,7 @@ Partial Public Class HexViewRawForm
         RefreshRemoveSpliceMenuItem()
         RefreshRotateTrackMenuItem()
         RefreshNormalizeTrackSizeMenuItem()
+        RefreshWeakBitMenuItems()
 
         RefreshBits(_Bitstream, DataRowEnum.Bitstream, True)
         RefreshBits(_SurfaceData, DataRowEnum.WeakBits, False)
