@@ -610,7 +610,7 @@ Partial Public Class HexViewRawForm
             Exit Sub
         End If
 
-        SwitchToWorkingTrack(UndoStep.Track, UndoStep.Side)
+        Dim TrackChanged = SwitchToWorkingTrack(UndoStep.Track, UndoStep.Side)
 
         If UndoStep.Kind = RawUndoKind.Overwrite Then
             Dim DestinationList As New List(Of RawHexChange)
@@ -644,7 +644,7 @@ Partial Public Class HexViewRawForm
             SetWorkingBitstream(BitstreamAlign(_Bitstream, CUInt(Inverse)))
             RotateCachedSurface(UndoStep.Track, UndoStep.Side, Inverse)
             Destination.Push(New RawUndoStep(RawUndoKind.RotateTrack, Inverse, Nothing, CurrentStart, CurrentLength, UndoStep.Track, UndoStep.Side))
-            FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength)
+            FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength, Not TrackChanged)
             Exit Sub
         End If
 
@@ -657,7 +657,7 @@ Partial Public Class HexViewRawForm
             Dim InverseTail = New RawUndoStep(RawUndoKind.ReplaceTail, UndoStep.BitIndex, CurrentTail, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side)
             InverseTail.SurfaceBits = CurrentSurfaceTail
             Destination.Push(InverseTail)
-            FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength)
+            FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength, Not TrackChanged)
             Exit Sub
         End If
 
@@ -666,7 +666,7 @@ Partial Public Class HexViewRawForm
             Dim CurrentSpan = CopyWrappedSpan(_SurfaceData, UndoStep.BitIndex, UndoStep.Bits.Length)
             WriteWrappedSpan(_SurfaceData, UndoStep.BitIndex, UndoStep.Bits)
             Destination.Push(New RawUndoStep(RawUndoKind.WeakBits, UndoStep.BitIndex, CurrentSpan, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side))
-            FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength)
+            FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength, Not TrackChanged)
             Exit Sub
         End If
 
@@ -687,7 +687,7 @@ Partial Public Class HexViewRawForm
             ApplyMFMSpliceClocks(_Bitstream, UndoStep.BitIndex, UndoStep.Bits.Length)
         End If
 
-        FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength)
+        FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength, Not TrackChanged)
     End Sub
 
     ''' <summary>
@@ -1297,14 +1297,46 @@ Partial Public Class HexViewRawForm
         Return Nothing
     End Function
 
-    Private Sub FinishBitstreamEdit(SelectionStart As Long, SelectionLength As Long)
+    Private Sub FinishBitstreamEdit(SelectionStart As Long, SelectionLength As Long, Optional KeepScroll As Boolean = True)
+        Dim StartLine As Long = 0
+        If KeepScroll AndAlso HexBox1.BytesPerLine > 0 Then
+            StartLine = HexBox1.StartByte \ HexBox1.BytesPerLine
+        End If
+
         ReloadFromWorkingBitstream()
         If HexBox1.ByteProvider Is Nothing OrElse SelectionStart < 0 OrElse SelectionStart >= HexBox1.ByteProvider.Length Then
             HexBox1.Select(0, 0)
         Else
             HexBox1.Select(SelectionStart, SelectionLength)
         End If
+
+        If KeepScroll Then
+            ScrollToLineClamped(StartLine)
+        End If
+
         RefreshEditDisplays()
+    End Sub
+
+    ''' <summary>
+    ''' Scrolls to a line, or to the last line that still fills the view when the saved line is past the end.
+    ''' </summary>
+    Private Sub ScrollToLineClamped(Line As Long)
+        If HexBox1.ByteProvider Is Nothing OrElse HexBox1.BytesPerLine <= 0 Then
+            Exit Sub
+        End If
+
+        Dim LineCount = CLng(CeilDiv(CULng(Math.Max(HexBox1.ByteProvider.Length, 0)), CULng(HexBox1.BytesPerLine)))
+        Dim LastLine = LineCount - HexBox1.VerticalByteCount
+        If LastLine < 0 Then
+            LastLine = 0
+        End If
+        If Line < 0 Then
+            Line = 0
+        ElseIf Line > LastLine Then
+            Line = LastLine
+        End If
+
+        HexBox1.PerformScrollToLine(Line)
     End Sub
 
     Private Sub ForEachMfmFmTrack(Action As MfmTrackAction)
@@ -1707,11 +1739,11 @@ Partial Public Class HexViewRawForm
 
     ''' <summary>
     ''' Loads the given track from the visited-track cache, updating the combo if needed,
-    ''' without prompting to commit.
+    ''' without prompting to commit. Returns true when a different track was loaded.
     ''' </summary>
-    Private Sub SwitchToWorkingTrack(Track As UShort, Side As Byte)
+    Private Function SwitchToWorkingTrack(Track As UShort, Side As Byte) As Boolean
         If _Track = Track AndAlso _Side = Side Then
-            Exit Sub
+            Return False
         End If
 
         Dim TrackData As TrackData = Nothing
@@ -1739,7 +1771,8 @@ Partial Public Class HexViewRawForm
         End Try
 
         LoadTrack(TrackData, False, False)
-    End Sub
+        Return True
+    End Function
 
     ''' <summary>
     ''' Dictionary key for a cylinder/head pair.
