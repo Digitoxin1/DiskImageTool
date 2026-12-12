@@ -1,4 +1,5 @@
-﻿Imports DiskImageTool.Bitstream
+﻿Imports System.Runtime.InteropServices
+Imports DiskImageTool.Bitstream
 Imports DiskImageTool.Bitstream.IBM_MFM
 Imports DiskImageTool.DiskImage
 Imports DiskImageTool.Hb.Windows.Forms
@@ -10,7 +11,23 @@ Partial Public Class HexViewRawForm
     Private ReadOnly _OriginalSurfaces As New Dictionary(Of TrackKey, BitArray)
     Private ReadOnly _RedoChanges As New Stack(Of RawUndoStep)
     Private ReadOnly _TrackCache As New Dictionary(Of TrackKey, CachedTrack)
+    Private _RedrawSuspendCount As Integer
+    Private _RedrawSuspended As Boolean
     Private _TracksUpdated As Boolean = False
+    Private Const WM_SETREDRAW As Integer = &HB
+    Private Const RDW_INVALIDATE As UInteger = &H1
+    Private Const RDW_ERASE As UInteger = &H4
+    Private Const RDW_ALLCHILDREN As UInteger = &H80
+    Private Const RDW_UPDATENOW As UInteger = &H100
+    Private Const RDW_FRAME As UInteger = &H400
+
+    <DllImport("user32.dll")>
+    Private Shared Function SendMessage(hWnd As IntPtr, msg As Integer, wParam As IntPtr, lParam As IntPtr) As IntPtr
+    End Function
+
+    <DllImport("user32.dll")>
+    Private Shared Function RedrawWindow(hWnd As IntPtr, lprcUpdate As IntPtr, hrgnUpdate As IntPtr, flags As UInteger) As Boolean
+    End Function
 
     ''' <summary>
     ''' True when one or more tracks were edited in this session and re-synced on close, so
@@ -603,6 +620,15 @@ Partial Public Class HexViewRawForm
             Exit Sub
         End If
 
+        SuspendFormRedraw()
+        Try
+            PopChangeCore(Source, Destination)
+        Finally
+            ResumeFormRedraw()
+        End Try
+    End Sub
+
+    Private Sub PopChangeCore(Source As Stack(Of RawUndoStep), Destination As Stack(Of RawUndoStep))
         Dim UndoStep = Source.Pop()
 
         If UndoStep.Kind = RawUndoKind.NormalizeAll Then
@@ -1303,18 +1329,54 @@ Partial Public Class HexViewRawForm
             StartLine = HexBox1.StartByte \ HexBox1.BytesPerLine
         End If
 
-        ReloadFromWorkingBitstream()
-        If HexBox1.ByteProvider Is Nothing OrElse SelectionStart < 0 OrElse SelectionStart >= HexBox1.ByteProvider.Length Then
-            HexBox1.Select(0, 0)
-        Else
-            HexBox1.Select(SelectionStart, SelectionLength)
+        SuspendFormRedraw()
+        Try
+            ReloadFromWorkingBitstream()
+            If HexBox1.ByteProvider Is Nothing OrElse SelectionStart < 0 OrElse SelectionStart >= HexBox1.ByteProvider.Length Then
+                HexBox1.Select(0, 0)
+            Else
+                HexBox1.Select(SelectionStart, SelectionLength)
+            End If
+
+            If KeepScroll Then
+                ScrollToLineClamped(StartLine)
+            End If
+
+            RefreshEditDisplays()
+        Finally
+            ResumeFormRedraw()
+        End Try
+    End Sub
+
+    ''' <summary>
+    ''' Holds off painting until the hex view, scrollbar, and the rest of the form are in their final state.
+    ''' Nested calls stay frozen until the outermost resume.
+    ''' </summary>
+    Private Sub SuspendFormRedraw()
+        If _RedrawSuspendCount = 0 AndAlso IsHandleCreated Then
+            SendMessage(Handle, WM_SETREDRAW, IntPtr.Zero, IntPtr.Zero)
+            _RedrawSuspended = True
+        End If
+        _RedrawSuspendCount += 1
+    End Sub
+
+    Private Sub ResumeFormRedraw()
+        If _RedrawSuspendCount = 0 Then
+            Exit Sub
         End If
 
-        If KeepScroll Then
-            ScrollToLineClamped(StartLine)
+        _RedrawSuspendCount -= 1
+        If _RedrawSuspendCount > 0 OrElse Not _RedrawSuspended Then
+            Exit Sub
         End If
 
-        RefreshEditDisplays()
+        _RedrawSuspended = False
+        If Not IsHandleCreated Then
+            Exit Sub
+        End If
+
+        SendMessage(Handle, WM_SETREDRAW, New IntPtr(1), IntPtr.Zero)
+        RedrawWindow(Handle, IntPtr.Zero, IntPtr.Zero, RDW_INVALIDATE Or RDW_ERASE Or RDW_ALLCHILDREN Or RDW_UPDATENOW Or RDW_FRAME)
     End Sub
 
     ''' <summary>
