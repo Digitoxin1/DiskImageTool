@@ -2534,4 +2534,28 @@ Flux 映像集：“{0}”
   <data name="FileType_JapaneseImage" xml:space="preserve">
     <value>日式扇区映像</value>
   </data>
+  <data name="Label_Family" xml:space="preserve">
+    <value>系列</value>
+  </data>
+  <data name="Label_FormatOnly" xml:space="preserve">
+    <value>仅格式</value>
+  </data>
+  <data name="Label_LengthOverride" xml:space="preserve">
+    <value>长度覆盖</value>
+  </data>
+  <data name="Label_Media" xml:space="preserve">
+    <value>介质</value>
+  </data>
+  <data name="Label_NominalSize" xml:space="preserve">
+    <value>标称大小</value>
+  </data>
+  <data name="Label_StoredLength" xml:space="preserve">
+    <value>存储长度</value>
+  </data>
+  <data name="Label_TotalVolumes" xml:space="preserve">
+    <value>卷总数</value>
+  </data>
+  <data name="Label_Volume" xml:space="preserve">
+    <value>卷</value>
+  </data>
 </root>

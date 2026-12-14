@@ -2534,4 +2534,28 @@ Möchten Sie ihn überschreiben?</value>
   <data name="FileType_JapaneseImage" xml:space="preserve">
     <value>Japanisches Sektorabbild</value>
   </data>
+  <data name="Label_Family" xml:space="preserve">
+    <value>Familie</value>
+  </data>
+  <data name="Label_FormatOnly" xml:space="preserve">
+    <value>Nur Format</value>
+  </data>
+  <data name="Label_LengthOverride" xml:space="preserve">
+    <value>Längenüberschreibung</value>
+  </data>
+  <data name="Label_Media" xml:space="preserve">
+    <value>Medium</value>
+  </data>
+  <data name="Label_NominalSize" xml:space="preserve">
+    <value>Nenngröße</value>
+  </data>
+  <data name="Label_StoredLength" xml:space="preserve">
+    <value>Gespeicherte Länge</value>
+  </data>
+  <data name="Label_TotalVolumes" xml:space="preserve">
+    <value>Volumes gesamt</value>
+  </data>
+  <data name="Label_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
 </root>

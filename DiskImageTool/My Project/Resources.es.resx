@@ -2534,4 +2534,28 @@ Archivo de imagen: '{1}'
   <data name="FileType_JapaneseImage" xml:space="preserve">
     <value>Imagen sectorial japonesa</value>
   </data>
+  <data name="Label_Family" xml:space="preserve">
+    <value>Familia</value>
+  </data>
+  <data name="Label_FormatOnly" xml:space="preserve">
+    <value>Solo formato</value>
+  </data>
+  <data name="Label_LengthOverride" xml:space="preserve">
+    <value>Longitud forzada</value>
+  </data>
+  <data name="Label_Media" xml:space="preserve">
+    <value>Medio</value>
+  </data>
+  <data name="Label_NominalSize" xml:space="preserve">
+    <value>Tamaño nominal</value>
+  </data>
+  <data name="Label_StoredLength" xml:space="preserve">
+    <value>Longitud almacenada</value>
+  </data>
+  <data name="Label_TotalVolumes" xml:space="preserve">
+    <value>Volúmenes totales</value>
+  </data>
+  <data name="Label_Volume" xml:space="preserve">
+    <value>Volumen</value>
+  </data>
 </root>

@@ -2412,6 +2412,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to IBM EPLCopy.
+        '''</summary>
+        Friend ReadOnly Property FloppyImageType_EPL() As String
+            Get
+                Return ResourceManager.GetString("FloppyImageType_EPL", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to HxC HFE(v1).
         '''</summary>
         Friend ReadOnly Property FloppyImageType_HFE() As String
@@ -3985,6 +3994,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to Family.
+        '''</summary>
+        Friend ReadOnly Property Label_Family() As String
+            Get
+                Return ResourceManager.GetString("Label_Family", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to File Allocation Table.
         '''</summary>
         Friend ReadOnly Property Label_FAT() As String
@@ -4305,6 +4323,15 @@ Namespace My.Resources
         Friend ReadOnly Property Label_FormatDisk() As String
             Get
                 Return ResourceManager.GetString("Label_FormatDisk", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to Format Only.
+        '''</summary>
+        Friend ReadOnly Property Label_FormatOnly() As String
+            Get
+                Return ResourceManager.GetString("Label_FormatOnly", resourceCulture)
             End Get
         End Property
         
@@ -4714,6 +4741,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to Length Override.
+        '''</summary>
+        Friend ReadOnly Property Label_LengthOverride() As String
+            Get
+                Return ResourceManager.GetString("Label_LengthOverride", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to Length Tolerance.
         '''</summary>
         Friend ReadOnly Property Label_LengthTolerance() As String
@@ -4773,6 +4809,15 @@ Namespace My.Resources
         Friend ReadOnly Property Label_LostClusters() As String
             Get
                 Return ResourceManager.GetString("Label_LostClusters", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to Media.
+        '''</summary>
+        Friend ReadOnly Property Label_Media() As String
+            Get
+                Return ResourceManager.GetString("Label_Media", resourceCulture)
             End Get
         End Property
         
@@ -4962,6 +5007,15 @@ Namespace My.Resources
         Friend ReadOnly Property Label_NoFiles() As String
             Get
                 Return ResourceManager.GetString("Label_NoFiles", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to Nominal Size.
+        '''</summary>
+        Friend ReadOnly Property Label_NominalSize() As String
+            Get
+                Return ResourceManager.GetString("Label_NominalSize", resourceCulture)
             End Get
         End Property
         
@@ -5173,6 +5227,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to PMR.
+        '''</summary>
+        Friend ReadOnly Property Label_Pmr() As String
+            Get
+                Return ResourceManager.GetString("Label_Pmr", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to Port.
         '''</summary>
         Friend ReadOnly Property Label_Port() As String
@@ -5232,6 +5295,15 @@ Namespace My.Resources
         Friend ReadOnly Property Label_Processing() As String
             Get
                 Return ResourceManager.GetString("Label_Processing", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to PTF/APAR.
+        '''</summary>
+        Friend ReadOnly Property Label_PtfApar() As String
+            Get
+                Return ResourceManager.GetString("Label_PtfApar", resourceCulture)
             End Get
         End Property
         
@@ -5785,6 +5857,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to Stored Length.
+        '''</summary>
+        Friend ReadOnly Property Label_StoredLength() As String
+            Get
+                Return ResourceManager.GetString("Label_StoredLength", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to Strip Path from Logs.
         '''</summary>
         Friend ReadOnly Property Label_StripLogPath() As String
@@ -5880,6 +5961,15 @@ Namespace My.Resources
         Friend ReadOnly Property Label_ToggleSequence() As String
             Get
                 Return ResourceManager.GetString("Label_ToggleSequence", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to Total Volumes.
+        '''</summary>
+        Friend ReadOnly Property Label_TotalVolumes() As String
+            Get
+                Return ResourceManager.GetString("Label_TotalVolumes", resourceCulture)
             End Get
         End Property
         
@@ -6114,6 +6204,15 @@ Namespace My.Resources
         Friend ReadOnly Property Label_ViewMobyGames() As String
             Get
                 Return ResourceManager.GetString("Label_ViewMobyGames", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
+        '''  Looks up a localized string similar to Volume.
+        '''</summary>
+        Friend ReadOnly Property Label_Volume() As String
+            Get
+                Return ResourceManager.GetString("Label_Volume", resourceCulture)
             End Get
         End Property
         
@@ -6692,7 +6791,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ClearRecent", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Clear Weak Bits.
         '''</summary>
@@ -6701,7 +6800,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ClearWeakBits", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Close.
         '''</summary>
@@ -6710,7 +6809,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Close", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Close All.
         '''</summary>
@@ -6719,7 +6818,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_CloseAll", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Copy Encoded.
         '''</summary>
@@ -6728,7 +6827,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_CopyEncoded", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Copy &amp;Hex.
         '''</summary>
@@ -6737,7 +6836,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_CopyHex", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Copy Hex &amp;Formatted.
         '''</summary>
@@ -6746,7 +6845,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_CopyHexFormatted", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Copy &amp;Text.
         '''</summary>
@@ -6755,7 +6854,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_CopyText", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Copy Value.
         '''</summary>
@@ -6764,7 +6863,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_CopyValue", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Copy {0}.
         '''</summary>
@@ -6773,7 +6872,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_CopyValueByName", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Deleted &amp;Directory.
         '''</summary>
@@ -6782,7 +6881,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_DeletedDirectory", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Deleted &amp;File.
         '''</summary>
@@ -6791,7 +6890,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_DeletedFile", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Delete Directory.
         '''</summary>
@@ -6800,7 +6899,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_DeleteDirectory", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Delete File.
         '''</summary>
@@ -6809,7 +6908,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_DeleteFile", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Delete Selected Files.
         '''</summary>
@@ -6818,7 +6917,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_DeleteSelected", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Delete Selected Bytes.
         '''</summary>
@@ -6827,7 +6926,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_DeleteSelectedBytes", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Directory.
         '''</summary>
@@ -6836,7 +6935,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Directory2", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Edit.
         '''</summary>
@@ -6845,7 +6944,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Edit", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Edit File &amp;Properties.
         '''</summary>
@@ -6854,7 +6953,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_EditFileProperties", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Enable Write-splice Filter.
         '''</summary>
@@ -6863,7 +6962,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_EnableWriteSpliceFilter", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to English.
         '''</summary>
@@ -6872,7 +6971,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_English", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Export.
         '''</summary>
@@ -6881,7 +6980,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Export", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Export File.
         '''</summary>
@@ -6890,7 +6989,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ExportFile", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Export Selected Files.
         '''</summary>
@@ -6899,7 +6998,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ExportSelected", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Export Unknown Images on Scan.
         '''</summary>
@@ -6908,7 +7007,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ExportUnknown", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to File &amp;Allocation Table.
         '''</summary>
@@ -6917,7 +7016,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FAT", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Bad.
         '''</summary>
@@ -6926,7 +7025,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FATEdit_Bad", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Free.
         '''</summary>
@@ -6935,7 +7034,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FATEdit_Free", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Last.
         '''</summary>
@@ -6944,7 +7043,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FATEdit_Last", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Reserved.
         '''</summary>
@@ -6953,7 +7052,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FATEdit_Reserved", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;View in Hex Editor.
         '''</summary>
@@ -6962,7 +7061,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FATEdit_ViewHexEditor", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;File.
         '''</summary>
@@ -6971,7 +7070,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_File", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to File &amp;Properties.
         '''</summary>
@@ -6980,7 +7079,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FileProperties", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Fix File &amp;Size.
         '''</summary>
@@ -6989,7 +7088,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_FixFileSize", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to I&amp;mage Properties.
         '''</summary>
@@ -6998,7 +7097,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ImageProperties", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Import Files.
         '''</summary>
@@ -7007,7 +7106,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ImportFiles", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Import Files Here.
         '''</summary>
@@ -7016,7 +7115,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ImportFilesHere", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Insert Bytes.
         '''</summary>
@@ -7025,7 +7124,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_InsertBytes", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;New Directory.
         '''</summary>
@@ -7034,7 +7133,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_NewDirectory", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;New Directory Here.
         '''</summary>
@@ -7043,7 +7142,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_NewDirectoryHere", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;No.
         '''</summary>
@@ -7052,7 +7151,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_No", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to (empty).
         '''</summary>
@@ -7061,7 +7160,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_NoRecentFiles", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Normalize All Track Sizes.
         '''</summary>
@@ -7070,7 +7169,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_NormalizeAllTrackSizes", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Normalize Track Size.
         '''</summary>
@@ -7079,7 +7178,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_NormalizeTrackSize", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to N&amp;o to all.
         '''</summary>
@@ -7088,7 +7187,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_NoToAll", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Ok.
         '''</summary>
@@ -7097,7 +7196,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Ok", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Open.
         '''</summary>
@@ -7106,7 +7205,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Open", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Pad Image Size.
         '''</summary>
@@ -7115,7 +7214,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_PadImageSize", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Paste Over.
         '''</summary>
@@ -7124,7 +7223,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_PasteOver", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Read Disk in Drive {0}.
         '''</summary>
@@ -7133,7 +7232,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ReadDiskInDrive", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Redo.
         '''</summary>
@@ -7142,7 +7241,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Redo", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Remove Deleted Directory.
         '''</summary>
@@ -7151,7 +7250,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RemoveDeletedDirectory", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Remove Deleted File.
         '''</summary>
@@ -7160,7 +7259,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RemoveDeletedFile", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Remove Directory.
         '''</summary>
@@ -7169,7 +7268,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RemoveDirectory", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Remove File.
         '''</summary>
@@ -7178,7 +7277,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RemoveFile", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Remove Selected Files.
         '''</summary>
@@ -7187,7 +7286,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RemoveSelected", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Remove Splice Here.
         '''</summary>
@@ -7196,7 +7295,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RemoveSplice", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Replace File.
         '''</summary>
@@ -7205,7 +7304,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_ReplaceFile", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Root &amp;Directory.
         '''</summary>
@@ -7214,7 +7313,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RootDirectory", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Rotate Track Here.
         '''</summary>
@@ -7223,7 +7322,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_RotateTrack", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to &amp;Save.
         '''</summary>
@@ -7232,7 +7331,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_Save", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Save All.
         '''</summary>
@@ -7241,7 +7340,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SaveAll", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Save &amp;As.
         '''</summary>
@@ -7250,7 +7349,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SaveAs", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Select &amp;All.
         '''</summary>
@@ -7259,7 +7358,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SelectAll", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Select &amp;Data.
         '''</summary>
@@ -7268,7 +7367,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SelectData", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Select &amp;Region.
         '''</summary>
@@ -7277,7 +7376,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SelectRegion", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Select &amp;Sector.
         '''</summary>
@@ -7286,7 +7385,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SelectSector", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Select T&amp;rack.
         '''</summary>
@@ -7295,7 +7394,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SelectTrack", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to Set Weak Bits.
         '''</summary>
@@ -7304,7 +7403,7 @@ Namespace My.Resources
                 Return ResourceManager.GetString("Menu_SetWeakBits", resourceCulture)
             End Get
         End Property
-
+        
         '''<summary>
         '''  Looks up a localized string similar to System Default.
         '''</summary>
@@ -8532,105 +8631,6 @@ Namespace My.Resources
         Friend ReadOnly Property WriteAllowed_Unprotected() As String
             Get
                 Return ResourceManager.GetString("WriteAllowed_Unprotected", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to IBM EPLCopy.
-        '''</summary>
-        Friend ReadOnly Property FloppyImageType_EPL() As String
-            Get
-                Return ResourceManager.GetString("FloppyImageType_EPL", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Family.
-        '''</summary>
-        Friend ReadOnly Property Label_Family() As String
-            Get
-                Return ResourceManager.GetString("Label_Family", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Format Only.
-        '''</summary>
-        Friend ReadOnly Property Label_FormatOnly() As String
-            Get
-                Return ResourceManager.GetString("Label_FormatOnly", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Length Override.
-        '''</summary>
-        Friend ReadOnly Property Label_LengthOverride() As String
-            Get
-                Return ResourceManager.GetString("Label_LengthOverride", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Media.
-        '''</summary>
-        Friend ReadOnly Property Label_Media() As String
-            Get
-                Return ResourceManager.GetString("Label_Media", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Nominal Size.
-        '''</summary>
-        Friend ReadOnly Property Label_NominalSize() As String
-            Get
-                Return ResourceManager.GetString("Label_NominalSize", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to PMR.
-        '''</summary>
-        Friend ReadOnly Property Label_Pmr() As String
-            Get
-                Return ResourceManager.GetString("Label_Pmr", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to PTF/APAR.
-        '''</summary>
-        Friend ReadOnly Property Label_PtfApar() As String
-            Get
-                Return ResourceManager.GetString("Label_PtfApar", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Stored Length.
-        '''</summary>
-        Friend ReadOnly Property Label_StoredLength() As String
-            Get
-                Return ResourceManager.GetString("Label_StoredLength", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Total Volumes.
-        '''</summary>
-        Friend ReadOnly Property Label_TotalVolumes() As String
-            Get
-                Return ResourceManager.GetString("Label_TotalVolumes", resourceCulture)
-            End Get
-        End Property
-
-        '''<summary>
-        '''  Looks up a localized string similar to Volume.
-        '''</summary>
-        Friend ReadOnly Property Label_Volume() As String
-            Get
-                Return ResourceManager.GetString("Label_Volume", resourceCulture)
             End Get
         End Property
     End Module

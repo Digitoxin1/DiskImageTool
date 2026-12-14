@@ -2534,4 +2534,28 @@ Voulez-vous écraser ?</value>
   <data name="FileType_JapaneseImage" xml:space="preserve">
     <value>Image sectorielle japonaise</value>
   </data>
+  <data name="Label_Family" xml:space="preserve">
+    <value>Famille</value>
+  </data>
+  <data name="Label_FormatOnly" xml:space="preserve">
+    <value>Format seul</value>
+  </data>
+  <data name="Label_LengthOverride" xml:space="preserve">
+    <value>Longueur forcée</value>
+  </data>
+  <data name="Label_Media" xml:space="preserve">
+    <value>Média</value>
+  </data>
+  <data name="Label_NominalSize" xml:space="preserve">
+    <value>Taille nominale</value>
+  </data>
+  <data name="Label_StoredLength" xml:space="preserve">
+    <value>Longueur stockée</value>
+  </data>
+  <data name="Label_TotalVolumes" xml:space="preserve">
+    <value>Nombre de volumes</value>
+  </data>
+  <data name="Label_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
 </root>
