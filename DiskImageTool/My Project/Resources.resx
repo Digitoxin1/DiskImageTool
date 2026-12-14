@@ -2893,6 +2893,42 @@ Do you wish to overwrite?</value>
     <value>Copy II PC</value>
     <comment>@Invariant</comment>
   </data>
+  <data name="FloppyImageType_EPL" xml:space="preserve">
+    <value>IBM EPLCopy</value>
+    <comment>@Invariant</comment>
+  </data>
+  <data name="Label_Family" xml:space="preserve">
+    <value>Family</value>
+  </data>
+  <data name="Label_FormatOnly" xml:space="preserve">
+    <value>Format Only</value>
+  </data>
+  <data name="Label_LengthOverride" xml:space="preserve">
+    <value>Length Override</value>
+  </data>
+  <data name="Label_Media" xml:space="preserve">
+    <value>Media</value>
+  </data>
+  <data name="Label_NominalSize" xml:space="preserve">
+    <value>Nominal Size</value>
+  </data>
+  <data name="Label_Pmr" xml:space="preserve">
+    <value>PMR</value>
+    <comment>@Invariant</comment>
+  </data>
+  <data name="Label_PtfApar" xml:space="preserve">
+    <value>PTF/APAR</value>
+    <comment>@Invariant</comment>
+  </data>
+  <data name="Label_StoredLength" xml:space="preserve">
+    <value>Stored Length</value>
+  </data>
+  <data name="Label_TotalVolumes" xml:space="preserve">
+    <value>Total Volumes</value>
+  </data>
+  <data name="Label_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
   <data name="FloppyImageType_IMD" xml:space="preserve">
     <value>ImageDisk</value>
     <comment>@Invariant</comment>

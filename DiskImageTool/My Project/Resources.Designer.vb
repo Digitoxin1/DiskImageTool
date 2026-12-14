@@ -8534,5 +8534,104 @@ Namespace My.Resources
                 Return ResourceManager.GetString("WriteAllowed_Unprotected", resourceCulture)
             End Get
         End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to IBM EPLCopy.
+        '''</summary>
+        Friend ReadOnly Property FloppyImageType_EPL() As String
+            Get
+                Return ResourceManager.GetString("FloppyImageType_EPL", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Family.
+        '''</summary>
+        Friend ReadOnly Property Label_Family() As String
+            Get
+                Return ResourceManager.GetString("Label_Family", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Format Only.
+        '''</summary>
+        Friend ReadOnly Property Label_FormatOnly() As String
+            Get
+                Return ResourceManager.GetString("Label_FormatOnly", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Length Override.
+        '''</summary>
+        Friend ReadOnly Property Label_LengthOverride() As String
+            Get
+                Return ResourceManager.GetString("Label_LengthOverride", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Media.
+        '''</summary>
+        Friend ReadOnly Property Label_Media() As String
+            Get
+                Return ResourceManager.GetString("Label_Media", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Nominal Size.
+        '''</summary>
+        Friend ReadOnly Property Label_NominalSize() As String
+            Get
+                Return ResourceManager.GetString("Label_NominalSize", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to PMR.
+        '''</summary>
+        Friend ReadOnly Property Label_Pmr() As String
+            Get
+                Return ResourceManager.GetString("Label_Pmr", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to PTF/APAR.
+        '''</summary>
+        Friend ReadOnly Property Label_PtfApar() As String
+            Get
+                Return ResourceManager.GetString("Label_PtfApar", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Stored Length.
+        '''</summary>
+        Friend ReadOnly Property Label_StoredLength() As String
+            Get
+                Return ResourceManager.GetString("Label_StoredLength", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Total Volumes.
+        '''</summary>
+        Friend ReadOnly Property Label_TotalVolumes() As String
+            Get
+                Return ResourceManager.GetString("Label_TotalVolumes", resourceCulture)
+            End Get
+        End Property
+
+        '''<summary>
+        '''  Looks up a localized string similar to Volume.
+        '''</summary>
+        Friend ReadOnly Property Label_Volume() As String
+            Get
+                Return ResourceManager.GetString("Label_Volume", resourceCulture)
+            End Get
+        End Property
     End Module
 End Namespace

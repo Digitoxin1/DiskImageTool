@@ -13,6 +13,7 @@ Namespace DiskImage
         TD0Image
         CP2Image
         D88Image
+        EPLImage
     End Enum
 
     Public Interface IFloppyImage

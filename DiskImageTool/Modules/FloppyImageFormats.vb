@@ -44,6 +44,10 @@ Public NotInheritable Class FloppyImageFormats
             FloppyImageType.CP2Image,
             ".cp2",
             Function() String.Format(My.Resources.FloppyImageType_SectorImage, My.Resources.FloppyImageType_CP2))},
+        {FloppyImageType.EPLImage, New FloppyImageFormatInfo(
+            FloppyImageType.EPLImage,
+            ".epl",
+            Function() String.Format(My.Resources.FloppyImageType_SectorImage, My.Resources.FloppyImageType_EPL))},
         {FloppyImageType.TranscopyImage, New FloppyImageFormatInfo(
             FloppyImageType.TranscopyImage,
             ".tc",
@@ -66,6 +70,7 @@ Public NotInheritable Class FloppyImageFormats
 
     Public Shared ReadOnly AdvancedSectorFileExtensions As New List(Of String) From {
         _Formats.Item(FloppyImageType.CP2Image).Extension,
+        _Formats.Item(FloppyImageType.EPLImage).Extension,
         _Formats.Item(FloppyImageType.IMDImage).Extension,
         _Formats.Item(FloppyImageType.PSIImage).Extension,
         _Formats.Item(FloppyImageType.TD0Image).Extension}

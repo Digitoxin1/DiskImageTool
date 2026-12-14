@@ -30,8 +30,8 @@
     <TargetCulture>en-US</TargetCulture>
     <ProductName>DiskImageTool</ProductName>
     <PublisherName>Digitoxin</PublisherName>
-    <ApplicationRevision>1</ApplicationRevision>
-    <ApplicationVersion>2.48.0.%2a</ApplicationVersion>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>2.49.0.%2a</ApplicationVersion>
     <UseApplicationTrust>false</UseApplicationTrust>
     <PublishWizardCompleted>true</PublishWizardCompleted>
     <BootstrapperEnabled>true</BootstrapperEnabled>
@@ -271,6 +271,12 @@
     <Compile Include="ImageFormats\CP2\CP2SectorHeader.vb" />
     <Compile Include="ImageFormats\CP2\CP2Segment.vb" />
     <Compile Include="ImageFormats\CP2\CP2Track.vb" />
+    <Compile Include="ImageFormats\EPL\EPLConstants.vb" />
+    <Compile Include="ImageFormats\EPL\EPLFloppyImage.vb" />
+    <Compile Include="ImageFormats\EPL\EPLImage.vb" />
+    <Compile Include="ImageFormats\EPL\EPLLoader.vb" />
+    <Compile Include="ImageFormats\EPL\EPLSector.vb" />
+    <Compile Include="ImageFormats\EPL\EPLTrack.vb" />
     <Compile Include="ImageFormats\D88\D88Disk.vb" />
     <Compile Include="ImageFormats\D88\D88File.vb" />
     <Compile Include="ImageFormats\D88\D88FloppyImage.vb" />
@@ -652,6 +658,12 @@
     <Compile Include="Forms\ImageForms\CP2ImageForm.vb">
       <SubType>Form</SubType>
     </Compile>
+    <Compile Include="Forms\ImageForms\EPLImageForm.Designer.vb">
+      <DependentUpon>EPLImageForm.vb</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\ImageForms\EPLImageForm.vb">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Forms\ImageForms\IMDImageForm.Designer.vb">
       <DependentUpon>IMDImageForm.vb</DependentUpon>
     </Compile>
@@ -896,6 +908,10 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\ImageForms\CP2ImageForm.resx">
       <DependentUpon>CP2ImageForm.vb</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\ImageForms\EPLImageForm.resx">
+      <DependentUpon>EPLImageForm.vb</DependentUpon>
       <SubType>Designer</SubType>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\UndeleteForm.resx">
