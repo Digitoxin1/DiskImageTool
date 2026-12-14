@@ -1245,6 +1245,9 @@ Public Class HexViewForm
 
         If _SectorNavigator Then
             If Sector <> NumericSector.Value Then
+                If NumericSector.Maximum < Sector Then
+                    NumericSector.Maximum = Sector
+                End If
                 NumericSector.Value = Sector
             End If
         End If
@@ -1253,6 +1256,9 @@ Public Class HexViewForm
             Dim Cluster = _BPB.SectorToCluster(Sector)
 
             If Cluster <> NumericCluster.Value Then
+                If NumericCluster.Maximum < Cluster Then
+                    NumericCluster.Maximum = Cluster
+                End If
                 NumericCluster.Value = Cluster
             End If
 
