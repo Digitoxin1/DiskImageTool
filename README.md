@@ -36,6 +36,7 @@ DiskImageTool suports the following image formats:
 - Disk Copy Fast (.dcf)
 - Preservation Disk Image (.pdi)
 - Copy II PC Sector Image (.cp2)
+- IBM EPLCopy Images (.epl)
 - Japanese Sector Images (.2hd, .hdm)
 - Raw Flux Set (.raw) * Import Only; Uses built in Greaseweazle support or KryoFlux Host Software
 - Supercard Pro image (.scp) * Import Only
