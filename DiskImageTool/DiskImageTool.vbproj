@@ -271,6 +271,12 @@
     <Compile Include="ImageFormats\CP2\CP2SectorHeader.vb" />
     <Compile Include="ImageFormats\CP2\CP2Segment.vb" />
     <Compile Include="ImageFormats\CP2\CP2Track.vb" />
+    <Compile Include="ImageFormats\D88\D88Disk.vb" />
+    <Compile Include="ImageFormats\D88\D88File.vb" />
+    <Compile Include="ImageFormats\D88\D88FloppyImage.vb" />
+    <Compile Include="ImageFormats\D88\D88Loader.vb" />
+    <Compile Include="ImageFormats\D88\D88Sector.vb" />
+    <Compile Include="ImageFormats\D88\D88Track.vb" />
     <Compile Include="ImageFormats\PDI\PDIDecoder.vb" />
     <Compile Include="Lib\FileDialogFilterBuilder.vb" />
     <Compile Include="Lib\VistaFolderPicker.vb" />
