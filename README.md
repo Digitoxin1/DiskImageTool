@@ -33,6 +33,10 @@ DiskImageTool suports the following image formats:
 - HxC HFE v1 Image (.hfe)
 - HxC MFM Image (.mfm)
 - Transcopy Image (.tc)
+- Disk Copy Fast (.dcf)
+- Preservation Disk Image (.pdi)
+- Copy II PC Sector Image (.cp2)
+- Japanese Sector Images (.2hd, .hdm)
 - Raw Flux Set (.raw) * Import Only; Uses built in Greaseweazle support or KryoFlux Host Software
 - Supercard Pro image (.scp) * Import Only
 
