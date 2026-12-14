@@ -12,6 +12,7 @@ Namespace DiskImage
         IMDImage
         TD0Image
         CP2Image
+        D88Image
     End Enum
 
     Public Interface IFloppyImage
@@ -23,6 +24,7 @@ Namespace DiskImage
         ReadOnly Property HasWeakBits As Boolean
         ReadOnly Property History As ImageHistory
         ReadOnly Property ImageType As FloppyImageType
+        ReadOnly Property DiskIndex As Integer
         ReadOnly Property IsBitstreamImage As Boolean
         ReadOnly Property Length As Integer
         ReadOnly Property NonStandardTracks As HashSet(Of UShort)

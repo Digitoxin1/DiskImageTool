@@ -79,6 +79,12 @@ Namespace DiskImage
 
         Public MustOverride ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
 
+        Public Overridable ReadOnly Property DiskIndex As Integer Implements IFloppyImage.DiskIndex
+            Get
+                Return 0
+            End Get
+        End Property
+
         Public ReadOnly Property IsBitstreamImage As Boolean Implements IFloppyImage.IsBitstreamImage
             Get
                 Return _Image IsNot Nothing

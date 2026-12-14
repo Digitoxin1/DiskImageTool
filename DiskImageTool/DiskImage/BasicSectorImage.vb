@@ -56,6 +56,12 @@
             End Get
         End Property
 
+        Public ReadOnly Property DiskIndex As Integer Implements IFloppyImage.DiskIndex
+            Get
+                Return 0
+            End Get
+        End Property
+
         Public ReadOnly Property IsBitstreamImage As Boolean Implements IFloppyImage.IsBitstreamImage
             Get
                 Return False
