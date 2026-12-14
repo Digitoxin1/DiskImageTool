@@ -75,7 +75,9 @@ Namespace ImageFormats.EPL
         Private Function CalculateHash(hashAlgorithm As HashAlgorithm) As String
             For Each track In _image.Tracks
                 For Each sector In track.Sectors
-                    If sector.Data Is Nothing OrElse sector.BadDataCrc Then
+                    ' A length override is EPL's shortened copy of a sector. The physical
+                    ' sector can still have a bad data CRC, which the other image formats omit.
+                    If sector.Data Is Nothing OrElse sector.BadDataCrc OrElse sector.HasLengthOverride Then
                         Continue For
                     End If
                     hashAlgorithm.TransformBlock(sector.Data, 0, sector.Data.Length, Nothing, 0)
