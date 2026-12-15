@@ -476,7 +476,7 @@ Module XMLDump
             End If
             xw.WriteElementString("hasSurfaceData", If(Image.HasSurfaceData, "true", "false"))
 
-        ElseIf Disk.Image.HasWeakBitsSupport Then
+        ElseIf Disk.Image.HasSupport(FloppyImageSupportFlags.WeakBits) Then
             xw.WriteElementString("hasWeakBits", If(Disk.Image.HasWeakBits, "true", "false"))
         End If
 

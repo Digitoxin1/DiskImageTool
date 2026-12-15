@@ -81,8 +81,9 @@ Partial Public Class HexViewRawForm
             SetCachedBitstream(Tail.Track, Tail.Side, Updated)
             Dim CurrentSurfaceTail As BitArray = Nothing
             ReplaceSurfaceTail(Tail.Track, Tail.Side, Tail.BitIndex, Tail.SurfaceBits, CurrentSurfaceTail)
-            Dim InverseTail = New RawTrackTail(Tail.Track, Tail.Side, Tail.BitIndex, CurrentTail)
-            InverseTail.SurfaceBits = CurrentSurfaceTail
+            Dim InverseTail = New RawTrackTail(Tail.Track, Tail.Side, Tail.BitIndex, CurrentTail) With {
+                .SurfaceBits = CurrentSurfaceTail
+            }
             Inverse.Add(InverseTail)
             If Tail.Track = _Track AndAlso Tail.Side = _Side Then
                 CurrentChanged = True
@@ -493,8 +494,10 @@ Partial Public Class HexViewRawForm
                 If Track = _Track AndAlso Side = _Side Then
                     CurrentChanged = True
                 End If
-                Dim TailRecord = New RawTrackTail(Track, Side, BitIndex, OldTail)
-                TailRecord.SurfaceBits = OldSurfaceTail
+
+                Dim TailRecord = New RawTrackTail(Track, Side, BitIndex, OldTail) With {
+                    .SurfaceBits = OldSurfaceTail
+                }
                 Tails.Add(TailRecord)
             End Sub)
 
@@ -680,8 +683,9 @@ Partial Public Class HexViewRawForm
             SetWorkingBitstream(Updated)
             Dim CurrentSurfaceTail As BitArray = Nothing
             ReplaceSurfaceTail(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.SurfaceBits, CurrentSurfaceTail)
-            Dim InverseTail = New RawUndoStep(RawUndoKind.ReplaceTail, UndoStep.BitIndex, CurrentTail, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side)
-            InverseTail.SurfaceBits = CurrentSurfaceTail
+            Dim InverseTail = New RawUndoStep(RawUndoKind.ReplaceTail, UndoStep.BitIndex, CurrentTail, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side) With {
+                .SurfaceBits = CurrentSurfaceTail
+            }
             Destination.Push(InverseTail)
             FinishBitstreamEdit(UndoStep.SelectionStart, UndoStep.SelectionLength, Not TrackChanged)
             Exit Sub
@@ -700,15 +704,17 @@ Partial Public Class HexViewRawForm
             Dim RemovedSurface = CopyCachedSurfaceSpan(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.Bits.Length)
             SetWorkingBitstream(RemoveBits(_Bitstream, UndoStep.BitIndex, UndoStep.Bits.Length))
             RemoveCachedSurface(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.Bits.Length)
-            Dim InverseRemove = New RawUndoStep(RawUndoKind.RemoveBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side)
-            InverseRemove.SurfaceBits = RemovedSurface
+            Dim InverseRemove = New RawUndoStep(RawUndoKind.RemoveBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side) With {
+                .SurfaceBits = RemovedSurface
+            }
             Destination.Push(InverseRemove)
             ApplyMFMSpliceClocks(_Bitstream, UndoStep.BitIndex, 0)
         Else
             SetWorkingBitstream(InsertBits(_Bitstream, UndoStep.BitIndex, UndoStep.Bits))
             InsertCachedSurface(UndoStep.Track, UndoStep.Side, UndoStep.BitIndex, UndoStep.SurfaceBits, UndoStep.Bits.Length)
-            Dim InverseInsert = New RawUndoStep(RawUndoKind.InsertBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side)
-            InverseInsert.SurfaceBits = CloneSurfaceBits(UndoStep.SurfaceBits)
+            Dim InverseInsert = New RawUndoStep(RawUndoKind.InsertBits, UndoStep.BitIndex, UndoStep.Bits, UndoStep.SelectionStart, UndoStep.SelectionLength, UndoStep.Track, UndoStep.Side) With {
+                .SurfaceBits = CloneSurfaceBits(UndoStep.SurfaceBits)
+            }
             Destination.Push(InverseInsert)
             ApplyMFMSpliceClocks(_Bitstream, UndoStep.BitIndex, UndoStep.Bits.Length)
         End If
@@ -733,8 +739,10 @@ Partial Public Class HexViewRawForm
         If Bits IsNot Nothing Then
             Cloned = CType(Bits.Clone(), BitArray)
         End If
-        Dim UndoStep = New RawUndoStep(Kind, BitIndex, Cloned, SelectionStart, SelectionLength, _Track, _Side)
-        UndoStep.SurfaceBits = CloneSurfaceBits(SurfaceBits)
+
+        Dim UndoStep = New RawUndoStep(Kind, BitIndex, Cloned, SelectionStart, SelectionLength, _Track, _Side) With {
+            .SurfaceBits = CloneSurfaceBits(SurfaceBits)
+        }
         _Changes.Push(UndoStep)
         _RedoChanges.Clear()
         RefreshUndoButtons()
@@ -1595,10 +1603,7 @@ Partial Public Class HexViewRawForm
             Exit Sub
         End If
 
-        Dim Surface = CloneSurface(_SurfaceData, _Bitstream.Length)
-        If Surface Is Nothing Then
-            Surface = New BitArray(_Bitstream.Length)
-        End If
+        Dim Surface = If(CloneSurface(_SurfaceData, _Bitstream.Length), New BitArray(_Bitstream.Length))
         SetCachedSurface(_Track, _Side, Surface)
     End Sub
 
@@ -1654,7 +1659,7 @@ Partial Public Class HexViewRawForm
     End Sub
 
     Private Sub RefreshWeakBitMenuItems()
-        Dim Available = _FloppyImage IsNot Nothing AndAlso _FloppyImage.HasWeakBitsSupport AndAlso
+        Dim Available = _FloppyImage IsNot Nothing AndAlso _FloppyImage.HasSupport(FloppyImageSupportFlags.WeakBits) AndAlso
             (_TrackType = BitstreamTrackType.MFM OrElse _TrackType = BitstreamTrackType.FM) AndAlso
             _Bitstream IsNot Nothing
 
@@ -1817,15 +1822,11 @@ Partial Public Class HexViewRawForm
                 PopulateTracks(True)
             End If
 
-            TrackData = FindComboTrackData(Track, Side)
-
-            If TrackData Is Nothing Then
-                TrackData = New TrackData With {
+            TrackData = If(FindComboTrackData(Track, Side), New TrackData With {
                     .Track = Track,
                     .Side = Side,
                     .Offset = -1
-                }
-            End If
+                })
 
             ComboTrack.SelectedItem = TrackData
         Finally

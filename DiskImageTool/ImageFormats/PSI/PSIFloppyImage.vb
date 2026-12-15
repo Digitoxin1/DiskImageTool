@@ -40,12 +40,6 @@ Namespace ImageFormats.PSI
             End Get
         End Property
 
-        Public Overrides ReadOnly Property HasWeakBitsSupport As Boolean Implements IFloppyImage.HasWeakBitsSupport
-            Get
-                Return True
-            End Get
-        End Property
-
         Public ReadOnly Property Image As PSISectorImage
             Get
                 Return _Image
@@ -74,6 +68,15 @@ Namespace ImageFormats.PSI
             Using Hasher As SHA1 = SHA1.Create()
                 Return CalculateHash(Hasher)
             End Using
+        End Function
+
+        Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
+            Select Case SupportFlag
+                Case FloppyImageSupportFlags.WeakBits
+                    Return True
+                Case Else
+                    Return False
+            End Select
         End Function
 
         Public Sub SetImageField(IsTrackField As Boolean, Track As UShort, Side As Byte, Sector As UShort, FieldId As UShort, Value As Object) Implements IImageFieldSource.SetImageField

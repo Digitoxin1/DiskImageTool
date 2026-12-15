@@ -58,6 +58,15 @@ Namespace ImageFormats.D88
             End Using
         End Function
 
+        Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
+            Select Case SupportFlag
+                Case FloppyImageSupportFlags.WeakBits
+                    Return False
+                Case Else
+                    Return False
+            End Select
+        End Function
+
         Public Function RewritesContainer(filePath As String) As Boolean
             Return _CanRewrite AndAlso Not String.IsNullOrEmpty(_SourcePath) AndAlso
                 String.Equals(filePath, _SourcePath, StringComparison.OrdinalIgnoreCase)

@@ -65,6 +65,15 @@ Namespace ImageFormats.TD0
             End Using
         End Function
 
+        Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
+            Select Case SupportFlag
+                Case FloppyImageSupportFlags.WeakBits
+                    Return False
+                Case Else
+                    Return False
+            End Select
+        End Function
+
         Public Sub SetImageField(IsTrackField As Boolean, Track As UShort, Side As Byte, Sector As UShort, FieldId As UShort, Value As Object) Implements IImageFieldSource.SetImageField
             Dim Field = CType(FieldId, TD0ImageField)
             Dim RefreshMap As Boolean

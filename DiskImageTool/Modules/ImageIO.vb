@@ -690,7 +690,7 @@ Module ImageIO
             Return True
         End If
 
-        If FloppyImage.HasWeakBitsSupport AndAlso
+        If FloppyImage.HasSupport(FloppyImageSupportFlags.WeakBits) AndAlso
             FloppyImage.NonStandardTracks.Count > 0 AndAlso
             FloppyImage.HasWeakBits AndAlso
             Not FileImageType.HasWeakBitsSupport() Then

@@ -65,12 +65,6 @@ Namespace DiskImage
             End Get
         End Property
 
-        Public Overridable ReadOnly Property HasWeakBitsSupport As Boolean Implements IFloppyImage.HasWeakBitsSupport
-            Get
-                Return False
-            End Get
-        End Property
-
         Public ReadOnly Property History As ImageHistory Implements IFloppyImage.History
             Get
                 Return _History
@@ -209,6 +203,8 @@ Namespace DiskImage
 
             Return _Tracks(Index)
         End Function
+
+        Public MustOverride Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
 
         Public Sub InitDiskFormat(DiskFormat As FloppyDiskFormat)
             _SourceFormat = DiskFormat

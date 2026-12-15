@@ -38,12 +38,6 @@
             End Get
         End Property
 
-        Public ReadOnly Property HasWeakBitsSupport As Boolean Implements IFloppyImage.HasWeakBitsSupport
-            Get
-                Return False
-            End Get
-        End Property
-
         Public ReadOnly Property History As ImageHistory Implements IFloppyImage.History
             Get
                 Return _History
@@ -135,6 +129,10 @@
 
         Public Function GetSHA1Hash() As String Implements IFloppyImage.GetSHA1Hash
             Return SHA1Hash(_Data)
+        End Function
+
+        Public Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
+            Return False
         End Function
 
         Public Function Resize(Length As Integer) As Boolean Implements IFloppyImage.Resize

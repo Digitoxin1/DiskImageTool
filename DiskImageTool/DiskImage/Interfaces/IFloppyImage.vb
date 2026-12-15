@@ -16,12 +16,16 @@ Namespace DiskImage
         EPLImage
     End Enum
 
+    Public Enum FloppyImageSupportFlags
+        None = 0
+        WeakBits = 1
+    End Enum
+
     Public Interface IFloppyImage
         ReadOnly Property AdditionalTracks As HashSet(Of UShort)
         ReadOnly Property BitstreamImage As IBitstreamImage
         ReadOnly Property BytesPerSector As UInteger
         ReadOnly Property CanResize As Boolean
-        ReadOnly Property HasWeakBitsSupport As Boolean
         ReadOnly Property HasWeakBits As Boolean
         ReadOnly Property History As ImageHistory
         ReadOnly Property ImageType As FloppyImageType
@@ -42,6 +46,7 @@ Namespace DiskImage
         Function GetCRC32() As String
         Function GetMD5Hash() As String
         Function GetSHA1Hash() As String
+        Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean
         Function IsProtectedSector(Sector As UInteger) As Boolean
         Function IsTranslatedSector(Sector As UInteger) As Boolean
         Function Resize(Length As Integer) As Boolean

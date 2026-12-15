@@ -28,12 +28,6 @@ Namespace ImageFormats.PRI
             End Get
         End Property
 
-        Public Overrides ReadOnly Property HasWeakBitsSupport As Boolean Implements IFloppyImage.HasWeakBitsSupport
-            Get
-                Return True
-            End Get
-        End Property
-
         Public ReadOnly Property Image As PRIImage
             Get
                 Return _Image
@@ -62,6 +56,15 @@ Namespace ImageFormats.PRI
             Using Hasher As SHA1 = SHA1.Create()
                 Return BitstreamCalculateHash(_Image, Hasher)
             End Using
+        End Function
+
+        Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
+            Select Case SupportFlag
+                Case FloppyImageSupportFlags.WeakBits
+                    Return True
+                Case Else
+                    Return False
+            End Select
         End Function
 
         Public Overrides Function SetTrackSurfaceData(Track As UShort, Side As Byte, SurfaceData As BitArray) As Boolean

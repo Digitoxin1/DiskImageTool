@@ -47,6 +47,15 @@ Namespace ImageFormats.CP2
             End Using
         End Function
 
+        Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
+            Select Case SupportFlag
+                Case FloppyImageSupportFlags.WeakBits
+                    Return False
+                Case Else
+                    Return False
+            End Select
+        End Function
+
         Public Overrides Function SaveToFile(filePath As String) As Boolean Implements IFloppyImage.SaveToFile
             Return _image.Export(filePath)
         End Function
