@@ -8,7 +8,7 @@ Namespace ImageFormats.EPL
         Implements IFloppyImage
         Implements IImageFieldSource
 
-        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.None
+        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.WriteProtection
 
         Private ReadOnly _image As EPLImage
 
@@ -28,6 +28,12 @@ Namespace ImageFormats.EPL
         Public Overrides ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
             Get
                 Return FloppyImageType.EPLImage
+            End Get
+        End Property
+
+        Public Overrides ReadOnly Property IsWriteProtected As Boolean Implements IFloppyImage.IsWriteProtected
+            Get
+                Return _image.WriteProtection = "Y" OrElse _image.WriteProtection = "P"
             End Get
         End Property
 
