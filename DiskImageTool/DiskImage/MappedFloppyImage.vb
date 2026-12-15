@@ -65,6 +65,12 @@ Namespace DiskImage
             End Get
         End Property
 
+        Public Overridable ReadOnly Property IsWriteProtected As Boolean Implements IFloppyImage.IsWriteProtected
+            Get
+                Return False
+            End Get
+        End Property
+
         Public ReadOnly Property History As ImageHistory Implements IFloppyImage.History
             Get
                 Return _History

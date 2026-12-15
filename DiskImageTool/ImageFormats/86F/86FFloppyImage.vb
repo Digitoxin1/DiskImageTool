@@ -8,6 +8,10 @@ Namespace ImageFormats.D86F
         Implements IFloppyImage
         Implements IImageFieldSource
 
+        Public Const SupportedFlags As FloppyImageSupportFlags =
+            FloppyImageSupportFlags.WeakBits Or
+            FloppyImageSupportFlags.WriteProtection
+
         Private Enum D86FImageField As UShort
             WriteProtect = 1
             Hole = 3
@@ -26,6 +30,12 @@ Namespace ImageFormats.D86F
         Public Overrides ReadOnly Property HasWeakBits As Boolean Implements IFloppyImage.HasWeakBits
             Get
                 Return _Image.HasSurfaceData
+            End Get
+        End Property
+
+        Public Overrides ReadOnly Property IsWriteProtected As Boolean Implements IFloppyImage.IsWriteProtected
+            Get
+                Return _Image.WriteProtect
             End Get
         End Property
 
@@ -60,12 +70,7 @@ Namespace ImageFormats.D86F
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Select Case SupportFlag
-                Case FloppyImageSupportFlags.WeakBits
-                    Return True
-                Case Else
-                    Return False
-            End Select
+            Return SupportedFlags.Supports(SupportFlag)
         End Function
 
         Public Overrides Function SetTrackSurfaceData(Track As UShort, Side As Byte, SurfaceData As BitArray) As Boolean

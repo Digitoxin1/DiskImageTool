@@ -38,6 +38,20 @@ Module ImageIO
         {FloppyImageType.EPLImage, Function(d) ImageFormats.EPL.ImageLoad(d)},
         {FloppyImageType.TranscopyImage, Function(d) ImageFormats.TC.ImageLoad(d)}}
 
+    Private ReadOnly SupportedFlagsByType As New Dictionary(Of FloppyImageType, FloppyImageSupportFlags) From {
+        {FloppyImageType.BasicSectorImage, BasicSectorImage.SupportedFlags},
+        {FloppyImageType.TranscopyImage, ImageFormats.TC.TranscopyFloppyImage.SupportedFlags},
+        {FloppyImageType.PRIImage, ImageFormats.PRI.PRIFloppyImage.SupportedFlags},
+        {FloppyImageType.PSIImage, ImageFormats.PSI.PSIFloppyImage.SupportedFlags},
+        {FloppyImageType.MFMImage, ImageFormats.MFM.MFMFloppyImage.SupportedFlags},
+        {FloppyImageType.D86FImage, ImageFormats.D86F.D86FFloppyImage.SupportedFlags},
+        {FloppyImageType.HFEImage, ImageFormats.HFE.HFEFloppyImage.SupportedFlags},
+        {FloppyImageType.IMDImage, ImageFormats.IMD.IMDFloppyImage.SupportedFlags},
+        {FloppyImageType.TD0Image, ImageFormats.TD0.TD0FloppyImage.SupportedFlags},
+        {FloppyImageType.CP2Image, ImageFormats.CP2.CP2FloppyImage.SupportedFlags},
+        {FloppyImageType.D88Image, ImageFormats.D88.D88FloppyImage.SupportedFlags},
+        {FloppyImageType.EPLImage, ImageFormats.EPL.EPLFloppyImage.SupportedFlags}}
+
     Public Enum SaveImageResponse
         Success
         Failed
@@ -693,7 +707,7 @@ Module ImageIO
         If FloppyImage.HasSupport(FloppyImageSupportFlags.WeakBits) AndAlso
             FloppyImage.NonStandardTracks.Count > 0 AndAlso
             FloppyImage.HasWeakBits AndAlso
-            Not FileImageType.HasWeakBitsSupport() Then
+            Not FileImageType.HasSupport(FloppyImageSupportFlags.WeakBits) Then
 
             Dim Msg = String.Format(My.Resources.Dialog_Image_SurfaceData, Environment.NewLine)
             If MsgBox(Msg, MsgBoxStyle.Exclamation + MsgBoxStyle.YesNo + MsgBoxStyle.DefaultButton2) = MsgBoxResult.No Then
@@ -717,8 +731,13 @@ Module ImageIO
     End Function
 
     <Extension()>
-    Private Function HasWeakBitsSupport(ImageType As FloppyImageType) As Boolean
-        Return (ImageType = FloppyImageType.PSIImage Or ImageType = FloppyImageType.PRIImage Or ImageType = FloppyImageType.D86FImage)
+    Private Function HasSupport(ImageType As FloppyImageType, Flag As FloppyImageSupportFlags) As Boolean
+        Dim Supported As FloppyImageSupportFlags
+        If Not SupportedFlagsByType.TryGetValue(ImageType, Supported) Then
+            Supported = FloppyImageSupportFlags.None
+        End If
+
+        Return Supported.Supports(Flag)
     End Function
 
     Private Function IsIMDCompatible(BitstreamData As MappedFloppyImage) As Boolean

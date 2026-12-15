@@ -676,11 +676,10 @@ Public Class SummaryPanel
                     End If
                     .AddItem(DiskGroup, My.Resources.SummaryPanel_RPMAdjustment, Value)
                 End If
-                .AddItem(DiskGroup, My.Resources.SummaryPanel_WriteProtected, If(Image.WriteProtect, My.Resources.Label_Yes, My.Resources.Label_No))
+            End If
 
-            ElseIf Disk.Image.ImageType = FloppyImageType.HFEImage Then
-                Dim Image As ImageFormats.HFE.HFEImage = DirectCast(Disk.Image, ImageFormats.HFE.HFEFloppyImage).Image
-                .AddItem(DiskGroup, My.Resources.SummaryPanel_WriteProtected, If(Not Image.WriteAllowed, My.Resources.Label_Yes, My.Resources.Label_No))
+            If Disk.Image.HasSupport(FloppyImageSupportFlags.WriteProtection) Then
+                .AddItem(DiskGroup, My.Resources.SummaryPanel_WriteProtected, If(Disk.Image.IsWriteProtected, My.Resources.Label_Yes, My.Resources.Label_No))
             End If
 
             If Disk.Image.HasSupport(FloppyImageSupportFlags.WeakBits) Then

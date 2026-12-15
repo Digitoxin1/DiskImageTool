@@ -2,6 +2,8 @@
     Public Class BasicSectorImage
         Implements IFloppyImage
 
+        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.None
+
         Private _Data() As Byte
         Private ReadOnly _AdditionalTracks As HashSet(Of UShort)
         Private ReadOnly _NonStandardTracks As HashSet(Of UShort)
@@ -47,6 +49,12 @@
         Public ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
             Get
                 Return FloppyImageType.BasicSectorImage
+            End Get
+        End Property
+
+        Public ReadOnly Property IsWriteProtected As Boolean Implements IFloppyImage.IsWriteProtected
+            Get
+                Return False
             End Get
         End Property
 
@@ -132,7 +140,7 @@
         End Function
 
         Public Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Return False
+            Return SupportedFlags.Supports(SupportFlag)
         End Function
 
         Public Function Resize(Length As Integer) As Boolean Implements IFloppyImage.Resize

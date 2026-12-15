@@ -8,6 +8,8 @@ Namespace ImageFormats.PRI
         Implements IFloppyImage
         Implements IImageFieldSource
 
+        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.WeakBits
+
         Private Enum PRIImageField As UShort
             Comment = 1
         End Enum
@@ -59,12 +61,7 @@ Namespace ImageFormats.PRI
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Select Case SupportFlag
-                Case FloppyImageSupportFlags.WeakBits
-                    Return True
-                Case Else
-                    Return False
-            End Select
+            Return SupportedFlags.Supports(SupportFlag)
         End Function
 
         Public Overrides Function SetTrackSurfaceData(Track As UShort, Side As Byte, SurfaceData As BitArray) As Boolean

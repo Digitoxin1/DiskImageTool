@@ -1,4 +1,5 @@
-﻿Imports DiskImageTool.Bitstream
+﻿Imports System.Runtime.CompilerServices
+Imports DiskImageTool.Bitstream
 
 Namespace DiskImage
     Public Enum FloppyImageType
@@ -16,10 +17,19 @@ Namespace DiskImage
         EPLImage
     End Enum
 
+    <Flags>
     Public Enum FloppyImageSupportFlags
         None = 0
         WeakBits = 1
+        WriteProtection = 2
     End Enum
+
+    Public Module FloppyImageSupport
+        <Extension()>
+        Public Function Supports(Supported As FloppyImageSupportFlags, Flag As FloppyImageSupportFlags) As Boolean
+            Return Flag <> FloppyImageSupportFlags.None AndAlso (Supported And Flag) = Flag
+        End Function
+    End Module
 
     Public Interface IFloppyImage
         ReadOnly Property AdditionalTracks As HashSet(Of UShort)
@@ -31,6 +41,7 @@ Namespace DiskImage
         ReadOnly Property ImageType As FloppyImageType
         ReadOnly Property DiskIndex As Integer
         ReadOnly Property IsBitstreamImage As Boolean
+        ReadOnly Property IsWriteProtected As Boolean
         ReadOnly Property Length As Integer
         ReadOnly Property NonStandardTracks As HashSet(Of UShort)
         ReadOnly Property SideCount As Byte

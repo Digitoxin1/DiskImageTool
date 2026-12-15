@@ -7,6 +7,8 @@ Namespace ImageFormats.D88
         Inherits MappedFloppyImage
         Implements IFloppyImage
 
+        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.None
+
         Private ReadOnly _CanRewrite As Boolean
         Private ReadOnly _Disk As D88Disk
         Private ReadOnly _Index As Integer
@@ -59,12 +61,7 @@ Namespace ImageFormats.D88
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Select Case SupportFlag
-                Case FloppyImageSupportFlags.WeakBits
-                    Return False
-                Case Else
-                    Return False
-            End Select
+            Return SupportedFlags.Supports(SupportFlag)
         End Function
 
         Public Function RewritesContainer(filePath As String) As Boolean

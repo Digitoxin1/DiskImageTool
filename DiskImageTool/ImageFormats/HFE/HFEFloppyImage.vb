@@ -8,6 +8,8 @@ Namespace ImageFormats.HFE
         Implements IFloppyImage
         Implements IImageFieldSource
 
+        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.WriteProtection
+
         Private Enum HFEImageField As UShort
             RPM = 1
             BitRate = 2
@@ -37,6 +39,12 @@ Namespace ImageFormats.HFE
             End Get
         End Property
 
+        Public Overrides ReadOnly Property IsWriteProtected As Boolean Implements IFloppyImage.IsWriteProtected
+            Get
+                Return _Image.WriteAllowed = &H0
+            End Get
+        End Property
+
         Public Overrides Function GetCRC32() As String Implements IFloppyImage.GetCRC32
             Using Hasher As CRC32Hash = CRC32Hash.Create()
                 Return BitstreamCalculateHash(_Image, Hasher)
@@ -56,12 +64,7 @@ Namespace ImageFormats.HFE
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Select Case SupportFlag
-                Case FloppyImageSupportFlags.WeakBits
-                    Return False
-                Case Else
-                    Return False
-            End Select
+            Return SupportedFlags.Supports(SupportFlag)
         End Function
 
         Public Sub SetImageField(IsTrackField As Boolean, Track As UShort, Side As Byte, Sector As UShort, FieldId As UShort, Value As Object) Implements IImageFieldSource.SetImageField
