@@ -73,7 +73,7 @@ Namespace Flux
         End Sub
 
         Public Function CanToggleSequenceAtCaretOrSelection(tb As TextBoxBase) As Boolean
-            Return CanToggleSequenceAtSelection(tb) OrElse CanToggleSequenceAtCaretAfterToken(tb) OrElse CanToggleSequenceAtCaretAfterNumber(tb)
+            Return CanToggleSequenceAtSelection(tb) OrElse CanToggleSequenceAtCaretAfterToken(tb) OrElse CanToggleSequenceAtCaretInsideToken(tb) OrElse CanToggleSequenceAtCaretAfterNumber(tb)
         End Function
 
         Public Function ConvertFluxImage(FilePath As String, importHandler As ConvertImageForm.ImportProcessEventHandler) As (Result As DialogResult, OutputFile As String, NewFileName As String)
@@ -664,6 +664,24 @@ Namespace Flux
                 Return False
             End If
 
+            ' Caret inside <123>, including just after < and just before >.
+            Dim openIndex As Integer
+            Dim closeIndex As Integer
+            If TryGetSequenceTokenContainingCaret(tb, openIndex, closeIndex) Then
+                Dim digitLen As Integer = closeIndex - (openIndex + 1)
+
+                tb.SuspendLayout()
+                Try
+                    tb.Select(closeIndex, 1) : tb.SelectedText = ""
+                    tb.Select(openIndex, 1) : tb.SelectedText = ""
+                    tb.Select(openIndex + digitLen, 0)
+                Finally
+                    tb.ResumeLayout()
+                End Try
+
+                Return True
+            End If
+
             ' Case A: caret after token ...<123>|
             If CanToggleSequenceAtCaretAfterToken(tb) Then
                 ' Find digit run inside the token by scanning left
@@ -885,6 +903,70 @@ Namespace Flux
             End Try
 
             Return ""
+        End Function
+
+        Private Function CanToggleSequenceAtCaretInsideToken(tb As TextBoxBase) As Boolean
+            Dim openIndex As Integer
+            Dim closeIndex As Integer
+            Return TryGetSequenceTokenContainingCaret(tb, openIndex, closeIndex)
+        End Function
+
+        Private Function TryGetSequenceTokenContainingCaret(tb As TextBoxBase, ByRef openIndex As Integer, ByRef closeIndex As Integer) As Boolean
+            openIndex = -1
+            closeIndex = -1
+
+            If tb Is Nothing Then
+                Return False
+            End If
+
+            Dim text As String = tb.Text
+            If String.IsNullOrEmpty(text) Then
+                Return False
+            End If
+
+            Dim caret As Integer = tb.SelectionStart
+            If caret <= 0 OrElse caret > text.Length Then
+                Return False
+            End If
+
+            ' Caret immediately after '>' is the existing unwrap-after-token case.
+            If text(caret - 1) = ">"c Then
+                Return False
+            End If
+
+            Dim openAt As Integer
+            If text(caret - 1) = "<"c Then
+                openAt = caret - 1
+            ElseIf Char.IsDigit(text(caret - 1)) Then
+                Dim i As Integer = caret - 1
+                While i >= 0 AndAlso Char.IsDigit(text(i))
+                    i -= 1
+                End While
+                If i < 0 OrElse text(i) <> "<"c Then
+                    Return False
+                End If
+                openAt = i
+            Else
+                Return False
+            End If
+
+            Dim closeAt As Integer = caret
+            While closeAt < text.Length AndAlso Char.IsDigit(text(closeAt))
+                closeAt += 1
+            End While
+
+            If closeAt >= text.Length OrElse text(closeAt) <> ">"c Then
+                Return False
+            End If
+
+            Dim digitLen As Integer = closeAt - (openAt + 1)
+            If digitLen <= 0 OrElse digitLen > 4 Then
+                Return False
+            End If
+
+            openIndex = openAt
+            closeIndex = closeAt
+            Return True
         End Function
 
         Private Function CanToggleSequenceAtCaretAfterNumber(tb As TextBoxBase) As Boolean
