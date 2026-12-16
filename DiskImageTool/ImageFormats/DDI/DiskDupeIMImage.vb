@@ -4,7 +4,7 @@ Namespace ImageFormats.DDI
     Public NotInheritable Class DiskDupeIMImage
         Inherits BasicSectorImage
 
-        Public Const IMAGE_TYPE As FloppyImageType = FloppyImageType.DiskDupeIM
+        Public Shadows Const IMAGE_TYPE As FloppyImageType = FloppyImageType.DiskDupeIM
         Private Const CrcTable As Integer = &H42A
         Private Const HeaderChecksum As Integer = &H76E
         Private Const TableChecksum As Integer = &H56C
