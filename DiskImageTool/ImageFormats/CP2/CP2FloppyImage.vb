@@ -8,7 +8,8 @@ Namespace ImageFormats.CP2
         Implements IFloppyImage
         Implements IImageFieldSource
 
-        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.None
+        Public Const IMAGE_TYPE As FloppyImageType = FloppyImageType.CP2Image
+        Public Const SUPPORTED_FLAGS As FloppyImageSupportFlags = FloppyImageSupportFlags.None
 
         Private ReadOnly _image As CP2Image
 
@@ -27,7 +28,7 @@ Namespace ImageFormats.CP2
 
         Public Overrides ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
             Get
-                Return FloppyImageType.CP2Image
+                Return IMAGE_TYPE
             End Get
         End Property
 
@@ -50,7 +51,7 @@ Namespace ImageFormats.CP2
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Return SupportedFlags.Supports(SupportFlag)
+            Return SUPPORTED_FLAGS.Supports(SupportFlag)
         End Function
 
         Public Overrides Function SaveToFile(filePath As String) As Boolean Implements IFloppyImage.SaveToFile

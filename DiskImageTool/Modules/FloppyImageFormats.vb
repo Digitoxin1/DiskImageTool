@@ -4,6 +4,7 @@ Public NotInheritable Class FloppyImageFormats
 
     Public Const IMZ_EXTENSION As String = ".imz"
     Public Const PDI_EXTENSION As String = ".pdi"
+    Public Const DDI_EXTENSION As String = ".ddi"
     Public Const DCF_EXTENSION As String = ".dcf"
     Public Const IMA_EXTENSION As String = ".ima"
 
@@ -20,6 +21,10 @@ Public NotInheritable Class FloppyImageFormats
             FloppyImageType.HFEImage,
             ".hfe",
             Function() String.Format(My.Resources.FloppyImageType_Image, My.Resources.FloppyImageType_HFE))},
+        {FloppyImageType.DiskDupeIM, New FloppyImageFormatInfo(
+            FloppyImageType.DiskDupeIM,
+            DDI_EXTENSION,
+            Function() String.Format(My.Resources.FloppyImageType_SectorImage, My.Resources.FloppyImageType_DDI_IM))},
         {FloppyImageType.IMDImage, New FloppyImageFormatInfo(
             FloppyImageType.IMDImage,
             ".imd",
@@ -128,6 +133,7 @@ Public NotInheritable Class FloppyImageFormats
 
     Private Shared Sub InitExtensions()
         BasicSectorFileExtensions.Add(_Formats.Item(FloppyImageType.BasicSectorImage).Extension)
+        BasicSectorFileExtensions.Add(DDI_EXTENSION)
         BasicSectorFileExtensionsFlux.Add(_Formats.Item(FloppyImageType.BasicSectorImage).Extension)
         BasicSectorFileExtensionsSave.Add(_Formats.Item(FloppyImageType.BasicSectorImage).Extension)
 

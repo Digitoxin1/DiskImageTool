@@ -19,6 +19,10 @@ Namespace ImageFormats.CP2
             Return image
         End Function
 
+        Public Function IsImage(data As Byte()) As Boolean
+            Return CheckSignature(CP2Constants.Magic, data)
+        End Function
+
         Private Function GetBytesPerSector(cp2 As CP2Image) As UInteger
             For Each track In cp2.Tracks
                 If Not track.UseInDisk OrElse track.Cylinder <> 0 OrElse track.Head <> 0 Then

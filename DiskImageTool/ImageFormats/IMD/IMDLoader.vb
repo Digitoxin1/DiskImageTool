@@ -18,6 +18,10 @@ Namespace ImageFormats.IMD
             Return Image
         End Function
 
+        Public Function IsImage(data As Byte()) As Boolean
+            Return CheckSignature(IMDImage.FILE_SIGNATURE, data)
+        End Function
+
         Private Function GetImageFormat(IMD As IMDImage) As FloppyDiskFormat
             Dim DiskFormat As FloppyDiskFormat
             Dim SectorCount As Byte

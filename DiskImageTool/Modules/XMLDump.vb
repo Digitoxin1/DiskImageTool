@@ -400,7 +400,7 @@ Module XMLDump
 
         xw.WriteElementString("type", Info.Name)
 
-        If Disk.Image.ImageType = FloppyImageType.BasicSectorImage Then
+        If TypeOf Disk.Image Is BasicSectorImage Then
             xw.WriteStartElement("sizeBytes")
             If Disk.IsValidImage AndAlso Disk.CheckImageSize <> 0 Then
                 xw.WriteAttributeString("valid", "false")

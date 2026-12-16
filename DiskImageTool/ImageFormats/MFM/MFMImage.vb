@@ -5,7 +5,7 @@ Namespace ImageFormats.MFM
         Inherits BitStreamImageBase
         Implements IBitstreamImage
 
-        Private Const FILE_SIGNATURE = "HXCMFM"
+        Public Const FILE_SIGNATURE = "HXCMFM"
         Private _SideCount As Byte
         Private _TrackCount As UShort
         Private _Tracks() As MFMTrack

@@ -34,6 +34,7 @@ DiskImageTool suports the following image formats:
 - HxC MFM Image (.mfm)
 - Transcopy Image (.tc)
 - Disk Copy Fast (.dcf)
+- DiskDupe IM (.ddi, read-only, versions 0–3). Omitted tracks expand to F6 bytes on export.
 - Preservation Disk Image (.pdi)
 - Copy II PC Sector Image (.cp2)
 - IBM EPLCopy Images (.epl)

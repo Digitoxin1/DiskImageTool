@@ -2412,6 +2412,15 @@ Namespace My.Resources
         End Property
         
         '''<summary>
+        '''  Looks up a localized string similar to DiskDupe (IM).
+        '''</summary>
+        Friend ReadOnly Property FloppyImageType_DDI_IM() As String
+            Get
+                Return ResourceManager.GetString("FloppyImageType_DDI_IM", resourceCulture)
+            End Get
+        End Property
+        
+        '''<summary>
         '''  Looks up a localized string similar to IBM EPLCopy.
         '''</summary>
         Friend ReadOnly Property FloppyImageType_EPL() As String

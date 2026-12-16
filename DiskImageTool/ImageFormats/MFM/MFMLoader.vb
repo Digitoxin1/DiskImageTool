@@ -17,5 +17,9 @@ Namespace ImageFormats.MFM
 
             Return Image
         End Function
+
+        Public Function IsImage(data As Byte()) As Boolean
+            Return CheckSignature(MFMImage.FILE_SIGNATURE, data)
+        End Function
     End Module
 End Namespace

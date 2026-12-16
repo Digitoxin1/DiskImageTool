@@ -5,6 +5,7 @@ Namespace ImageFormats.PSI
         Inherits BitStreamImageBase
         Implements IBitstreamImage
 
+        Public Const FILE_SIGNATURE = "PSI "
         Private _CurrentSector As PSISector
         Private _HasWeakBits As Boolean
         Private _SideCount As Byte = 0
@@ -46,7 +47,7 @@ Namespace ImageFormats.PSI
                 DeleteFileIfExists(FilePath)
 
                 Using fs As IO.FileStream = IO.File.OpenWrite(FilePath)
-                    Buffer = New PSIChunk("PSI ", _Header.ChunkData).ToBytes
+                    Buffer = New PSIChunk(FILE_SIGNATURE, _Header.ChunkData).ToBytes
                     fs.Write(Buffer, 0, Buffer.Length)
 
                     If _Comment.Length > 0 Then
@@ -138,7 +139,7 @@ Namespace ImageFormats.PSI
                     Chunk = New PSIChunk()
                     Response = Chunk.ReadFromBuffer(Buffer, Response.Offset)
                     If Response.ChecksumVerified Then
-                        If ChunkCount = 0 AndAlso Chunk.ChunkID <> "PSI " Then
+                        If ChunkCount = 0 AndAlso Chunk.ChunkID <> FILE_SIGNATURE Then
                             Exit Do
                         ElseIf Chunk.ChunkID = "END " Then
                             Result = True
@@ -169,7 +170,7 @@ Namespace ImageFormats.PSI
         End Sub
 
         Private Sub ProcessChunk(Chunk As PSIChunk)
-            If Chunk.ChunkID = "PSI " Then
+            If Chunk.ChunkID = FILE_SIGNATURE Then
                 _Header = New PSIFileHeader(Chunk.ChunkData)
 
             ElseIf Chunk.ChunkID = "TEXT" Then

@@ -6,6 +6,7 @@ Namespace ImageFormats.IMD
         Inherits BitStreamImageBase
         Implements IBitstreamImage
 
+        Public Const FILE_SIGNATURE = "IMD "
         Private Const VERSION As String = "1.19"
 
         Public Sub New()
@@ -122,7 +123,7 @@ Namespace ImageFormats.IMD
             End If
 
             _Header = Text.Encoding.UTF8.GetString(Buffer, 0, 29)
-            Result = _Header.Substring(0, 4) = "IMD "
+            Result = _Header.Substring(0, FILE_SIGNATURE.Length) = FILE_SIGNATURE
 
             If Result Then
                 Try
@@ -234,7 +235,7 @@ Namespace ImageFormats.IMD
             Return Result
         End Function
         Private Function GetHeader() As String
-            Return "IMD " & VERSION & ": " & Now.ToString("dd/MM/yyyy HH:mm:ss", New CultureInfo("en-US"))
+            Return FILE_SIGNATURE & VERSION & ": " & Now.ToString("dd/MM/yyyy HH:mm:ss", New CultureInfo("en-US"))
         End Function
     End Class
 End Namespace

@@ -8,7 +8,8 @@ Namespace ImageFormats.HFE
         Implements IFloppyImage
         Implements IImageFieldSource
 
-        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.WriteProtection
+        Public Const IMAGE_TYPE As FloppyImageType = FloppyImageType.HFEImage
+        Public Const SUPPORTED_FLAGS As FloppyImageSupportFlags = FloppyImageSupportFlags.WriteProtection
 
         Private Enum HFEImageField As UShort
             RPM = 1
@@ -35,7 +36,7 @@ Namespace ImageFormats.HFE
 
         Public Overrides ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
             Get
-                Return FloppyImageType.HFEImage
+                Return IMAGE_TYPE
             End Get
         End Property
 
@@ -64,7 +65,7 @@ Namespace ImageFormats.HFE
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Return SupportedFlags.Supports(SupportFlag)
+            Return SUPPORTED_FLAGS.Supports(SupportFlag)
         End Function
 
         Public Sub SetImageField(IsTrackField As Boolean, Track As UShort, Side As Byte, Sector As UShort, FieldId As UShort, Value As Object) Implements IImageFieldSource.SetImageField

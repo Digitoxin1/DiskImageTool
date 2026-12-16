@@ -600,7 +600,7 @@ Public Class SummaryPanel
 
             .AddItem(DiskGroup, My.Resources.Label_ImageType, Info.Name)
 
-            If Disk.Image.ImageType = FloppyImageType.BasicSectorImage Then
+            If TypeOf Disk.Image Is BasicSectorImage Then
                 If Disk.IsValidImage AndAlso Disk.CheckImageSize <> 0 Then
                     ForeColor = Color.Red
                 Else

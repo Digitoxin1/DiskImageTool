@@ -17,6 +17,10 @@ Namespace ImageFormats.HFE
 
             Return Image
         End Function
+
+        Public Function IsImage(data As Byte()) As Boolean
+            Return CheckSignature(HFEImage.FILE_SIGNATURE_V1, data) OrElse CheckSignature(HFEImage.FILE_SIGNATURE_V3, data)
+        End Function
     End Module
 End Namespace
 

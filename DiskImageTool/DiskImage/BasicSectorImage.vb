@@ -2,7 +2,8 @@
     Public Class BasicSectorImage
         Implements IFloppyImage
 
-        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.None
+        Public Const IMAGE_TYPE As FloppyImageType = FloppyImageType.BasicSectorImage
+        Public Const SUPPORTED_FLAGS As FloppyImageSupportFlags = FloppyImageSupportFlags.None
 
         Private _Data() As Byte
         Private ReadOnly _AdditionalTracks As HashSet(Of UShort)
@@ -46,9 +47,9 @@
             End Get
         End Property
 
-        Public ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
+        Public Overridable ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
             Get
-                Return FloppyImageType.BasicSectorImage
+                Return IMAGE_TYPE
             End Get
         End Property
 
@@ -140,7 +141,7 @@
         End Function
 
         Public Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Return SupportedFlags.Supports(SupportFlag)
+            Return SUPPORTED_FLAGS.Supports(SupportFlag)
         End Function
 
         Public Function Resize(Length As Integer) As Boolean Implements IFloppyImage.Resize
@@ -255,7 +256,7 @@
             Return BitConverter.ToUInt16(_Data, StartIndex)
         End Function
 
-        Public Function SaveToFile(FilePath As String) As Boolean Implements IFloppyImage.SaveToFile
+        Public Overridable Function SaveToFile(FilePath As String) As Boolean Implements IFloppyImage.SaveToFile
             Try
                 IO.File.WriteAllBytes(FilePath, _Data)
             Catch ex As Exception
@@ -286,13 +287,13 @@
             End Get
         End Property
 
-        Private ReadOnly Property IFloppyImage_TrackCount As UShort Implements IFloppyImage.TrackCount
+        Public Overridable ReadOnly Property TrackCount As UShort Implements IFloppyImage.TrackCount
             Get
                 Return 0
             End Get
         End Property
 
-        Private ReadOnly Property IFloppyImage_HeadCount As Byte Implements IFloppyImage.SideCount
+        Public Overridable ReadOnly Property SideCount As Byte Implements IFloppyImage.SideCount
             Get
                 Return 0
             End Get

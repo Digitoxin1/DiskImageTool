@@ -3061,4 +3061,8 @@ Do you wish to overwrite?</value>
   <data name="FileType_JapaneseImage" xml:space="preserve">
     <value>Japanese Sector Image</value>
   </data>
+  <data name="FloppyImageType_DDI_IM" xml:space="preserve">
+    <value>DiskDupe (IM)</value>
+    <comment>@Invariant</comment>
+  </data>
 </root>

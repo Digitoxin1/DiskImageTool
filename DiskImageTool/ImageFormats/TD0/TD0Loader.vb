@@ -20,6 +20,10 @@ Namespace ImageFormats.TD0
             Return img
         End Function
 
+        Public Function IsImage(data As Byte()) As Boolean
+            Return CheckSignature("TD", data, True)
+        End Function
+
         Private Function GetImageFormat(td0 As TD0Image) As FloppyDiskFormat
             Dim total As UInteger = 0
 

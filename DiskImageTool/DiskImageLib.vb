@@ -410,7 +410,8 @@ Module DiskImageLib
         Dim FileName = IO.Path.GetFileName(FilePath)
         Dim FileExt = IO.Path.GetExtension(FilePath)
 
-        If FileExt.Equals(FloppyImageFormats.DCF_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
+        If FileExt.Equals(FloppyImageFormats.DDI_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
+            FileExt.Equals(FloppyImageFormats.DCF_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
             FileExt.Equals(FloppyImageFormats.PDI_EXTENSION, StringComparison.OrdinalIgnoreCase) Then
 
             FileExt = FloppyImageFormats.IMA_EXTENSION

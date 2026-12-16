@@ -9,7 +9,8 @@ Namespace ImageFormats.TD0
         Implements IFloppyImage
         Implements IImageFieldSource
 
-        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.None
+        Public Const IMAGE_TYPE As FloppyImageType = FloppyImageType.TD0Image
+        Public Const SUPPORTED_FLAGS As FloppyImageSupportFlags = FloppyImageSupportFlags.None
 
         Private Enum TD0ImageField As UShort
             CommentBlock = 1
@@ -45,7 +46,7 @@ Namespace ImageFormats.TD0
 
         Public Overrides ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
             Get
-                Return FloppyImageType.TD0Image
+                Return IMAGE_TYPE
             End Get
         End Property
 
@@ -68,7 +69,7 @@ Namespace ImageFormats.TD0
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Return SupportedFlags.Supports(SupportFlag)
+            Return SUPPORTED_FLAGS.Supports(SupportFlag)
         End Function
 
         Public Sub SetImageField(IsTrackField As Boolean, Track As UShort, Side As Byte, Sector As UShort, FieldId As UShort, Value As Object) Implements IImageFieldSource.SetImageField

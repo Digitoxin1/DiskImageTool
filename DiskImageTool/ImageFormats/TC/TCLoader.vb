@@ -17,5 +17,9 @@ Namespace ImageFormats.TC
 
             Return Image
         End Function
+
+        Public Function IsImage(data As Byte()) As Boolean
+            Return BitConverter.ToUInt16(data, 0) = &HA55A
+        End Function
     End Module
 End Namespace

@@ -15,6 +15,7 @@ Namespace DiskImage
         CP2Image
         D88Image
         EPLImage
+        DiskDupeIM
     End Enum
 
     <Flags>

@@ -8,7 +8,8 @@ Namespace ImageFormats.TC
         Implements IFloppyImage
         Implements IImageFieldSource
 
-        Public Const SupportedFlags As FloppyImageSupportFlags = FloppyImageSupportFlags.None
+        Public Const IMAGE_TYPE As FloppyImageType = FloppyImageType.TranscopyImage
+        Public Const SUPPORTED_FLAGS As FloppyImageSupportFlags = FloppyImageSupportFlags.None
 
         Private Enum TransCopyImageField As UShort
             Comment = 1
@@ -34,7 +35,7 @@ Namespace ImageFormats.TC
 
         Public Overrides ReadOnly Property ImageType As FloppyImageType Implements IFloppyImage.ImageType
             Get
-                Return FloppyImageType.TranscopyImage
+                Return IMAGE_TYPE
             End Get
         End Property
 
@@ -57,7 +58,7 @@ Namespace ImageFormats.TC
         End Function
 
         Public Overrides Function HasSupport(SupportFlag As FloppyImageSupportFlags) As Boolean Implements IFloppyImage.HasSupport
-            Return SupportedFlags.Supports(SupportFlag)
+            Return SUPPORTED_FLAGS.Supports(SupportFlag)
         End Function
 
         Public Sub SetImageField(IsTrackField As Boolean, Track As UShort, Side As Byte, Sector As UShort, FieldId As UShort, Value As Object) Implements IImageFieldSource.SetImageField

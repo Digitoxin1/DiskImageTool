@@ -29,6 +29,7 @@ Module ImageIO
     Private ReadOnly ImageLoaders As New Dictionary(Of FloppyImageType, Func(Of Byte(), IFloppyImage)) From {
         {FloppyImageType.D86FImage, Function(d) ImageFormats.D86F.ImageLoad(d)},
         {FloppyImageType.HFEImage, Function(d) ImageFormats.HFE.ImageLoad(d)},
+        {FloppyImageType.DiskDupeIM, AddressOf ImageFormats.DDI.DiskDupeIMImage.Load},
         {FloppyImageType.IMDImage, Function(d) ImageFormats.IMD.ImageLoad(d)},
         {FloppyImageType.MFMImage, Function(d) ImageFormats.MFM.ImageLoad(d)},
         {FloppyImageType.PRIImage, Function(d) ImageFormats.PRI.ImageLoad(d)},
@@ -39,18 +40,19 @@ Module ImageIO
         {FloppyImageType.TranscopyImage, Function(d) ImageFormats.TC.ImageLoad(d)}}
 
     Private ReadOnly SupportedFlagsByType As New Dictionary(Of FloppyImageType, FloppyImageSupportFlags) From {
-        {FloppyImageType.BasicSectorImage, BasicSectorImage.SupportedFlags},
-        {FloppyImageType.TranscopyImage, ImageFormats.TC.TranscopyFloppyImage.SupportedFlags},
-        {FloppyImageType.PRIImage, ImageFormats.PRI.PRIFloppyImage.SupportedFlags},
-        {FloppyImageType.PSIImage, ImageFormats.PSI.PSIFloppyImage.SupportedFlags},
-        {FloppyImageType.MFMImage, ImageFormats.MFM.MFMFloppyImage.SupportedFlags},
-        {FloppyImageType.D86FImage, ImageFormats.D86F.D86FFloppyImage.SupportedFlags},
-        {FloppyImageType.HFEImage, ImageFormats.HFE.HFEFloppyImage.SupportedFlags},
-        {FloppyImageType.IMDImage, ImageFormats.IMD.IMDFloppyImage.SupportedFlags},
-        {FloppyImageType.TD0Image, ImageFormats.TD0.TD0FloppyImage.SupportedFlags},
-        {FloppyImageType.CP2Image, ImageFormats.CP2.CP2FloppyImage.SupportedFlags},
-        {FloppyImageType.D88Image, ImageFormats.D88.D88FloppyImage.SupportedFlags},
-        {FloppyImageType.EPLImage, ImageFormats.EPL.EPLFloppyImage.SupportedFlags}}
+        {FloppyImageType.DiskDupeIM, BasicSectorImage.SUPPORTED_FLAGS},
+        {FloppyImageType.BasicSectorImage, BasicSectorImage.SUPPORTED_FLAGS},
+        {FloppyImageType.TranscopyImage, ImageFormats.TC.TranscopyFloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.PRIImage, ImageFormats.PRI.PRIFloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.PSIImage, ImageFormats.PSI.PSIFloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.MFMImage, ImageFormats.MFM.MFMFloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.D86FImage, ImageFormats.D86F.D86FFloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.HFEImage, ImageFormats.HFE.HFEFloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.IMDImage, ImageFormats.IMD.IMDFloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.TD0Image, ImageFormats.TD0.TD0FloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.CP2Image, ImageFormats.CP2.CP2FloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.D88Image, ImageFormats.D88.D88FloppyImage.SUPPORTED_FLAGS},
+        {FloppyImageType.EPLImage, ImageFormats.EPL.EPLFloppyImage.SUPPORTED_FLAGS}}
 
     Public Enum SaveImageResponse
         Success
@@ -212,8 +214,16 @@ Module ImageIO
 
             Dim FloppyImageType = GetImageTypeFromHeader(Data)
 
-            If FloppyImageType = FloppyImageType.BasicSectorImage Then
+            If FloppyImageType = FloppyImageType.DiskDupeIM Then
+                ImageData.ReadOnly = True
+            ElseIf FloppyImageType = FloppyImageType.BasicSectorImage Then
                 Dim FileExt = IO.Path.GetExtension(ImageData.FileName())
+
+                If FileExt.Equals(FloppyImageFormats.DDI_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
+                    (Data.Length >= 21 AndAlso Encoding.ASCII.GetString(Data, 0, 21) = "MSD Image Version 1 " & ChrW(26)) Then
+                    ImageData.InvalidImage = True
+                    Return Nothing
+                End If
 
                 If FileExt.Equals(FloppyImageFormats.DCF_EXTENSION, StringComparison.OrdinalIgnoreCase) Then
                     ImageData.ReadOnly = True
@@ -338,30 +348,30 @@ Module ImageIO
     End Function
 
     Public Function GetImageTypeFromHeader(Data() As Byte) As FloppyImageType
-        If Encoding.UTF8.GetString(Data, 0, 8) = "HXCPICFE" Then
-            Return FloppyImageType.HFEImage
-        ElseIf Encoding.UTF8.GetString(Data, 0, 8) = "HXCHFEV3" Then
-            Return FloppyImageType.HFEImage
-        ElseIf Encoding.UTF8.GetString(Data, 0, 4) = "86BF" Then
-            Return FloppyImageType.D86FImage
-        ElseIf Encoding.UTF8.GetString(Data, 0, 6) = "HXCMFM" Then
-            Return FloppyImageType.MFMImage
-        ElseIf Encoding.UTF8.GetString(Data, 0, 4) = "PSI " Then
-            Return FloppyImageType.PSIImage
-        ElseIf Encoding.UTF8.GetString(Data, 0, 4) = "PRI " Then
-            Return FloppyImageType.PRIImage
-        ElseIf Encoding.UTF8.GetString(Data, 0, 4) = "IMD " Then
-            Return FloppyImageType.IMDImage
-        ElseIf Encoding.UTF8.GetString(Data, 0, 2).ToUpper = "TD" Then
-            Return FloppyImageType.TD0Image
-        ElseIf Data.Length >= 16 AndAlso Encoding.UTF8.GetString(Data, 0, 16) = "SOFTWARE PIRATES" Then
-            Return FloppyImageType.CP2Image
+        If ImageFormats.HFE.IsImage(Data) Then
+            Return ImageFormats.HFE.HFEFloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.D86F.IsImage(Data) Then
+            Return ImageFormats.D86F.D86FFloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.MFM.IsImage(Data) Then
+            Return ImageFormats.MFM.MFMFloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.PSI.IsImage(Data) Then
+            Return ImageFormats.PSI.PSIFloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.PRI.IsImage(Data) Then
+            Return ImageFormats.PRI.PRIFloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.IMD.IsImage(Data) Then
+            Return ImageFormats.IMD.IMDFloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.DDI.DiskDupeIMImage.IsImage(Data) Then
+            Return ImageFormats.DDI.DiskDupeIMImage.IMAGE_TYPE
+        ElseIf ImageFormats.TD0.IsImage(Data) Then
+            Return ImageFormats.TD0.TD0FloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.CP2.IsImage(Data) Then
+            Return ImageFormats.CP2.CP2FloppyImage.IMAGE_TYPE
         ElseIf ImageFormats.EPL.IsImage(Data) Then
-            Return FloppyImageType.EPLImage
-        ElseIf BitConverter.ToUInt16(Data, 0) = &HA55A Then
-            Return FloppyImageType.TranscopyImage
+            Return ImageFormats.EPL.EPLFloppyImage.IMAGE_TYPE
+        ElseIf ImageFormats.TC.IsImage(Data) Then
+            Return ImageFormats.TC.TranscopyFloppyImage.IMAGE_TYPE
         Else
-            Return FloppyImageType.BasicSectorImage
+            Return BasicSectorImage.IMAGE_TYPE
         End If
     End Function
 
@@ -398,6 +408,7 @@ Module ImageIO
         FileFilter = FileDialogGetFilter(My.Resources.FileType_AllDiskImages, FloppyImageFormats.AllFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, My.Resources.FloppyImageType_BasicSectorImage, FloppyImageFormats.BasicSectorFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FloppyImageType_DCF, FloppyImageFormats.DCF_EXTENSION)
+        FileFilter = FileDialogAppendFilter(FileFilter, Indent & FloppyImageFormats.GetInfo(FloppyImageType.DiskDupeIM).Name, FloppyImageFormats.DDI_EXTENSION)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FileType_JapaneseImage, FloppyImageFormats.JapaneseFileExtensions)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FloppyImageType_PDI, FloppyImageFormats.PDI_EXTENSION)
         FileFilter = FileDialogAppendFilter(FileFilter, Indent & My.Resources.FileType_VFD, FloppyImageFormats.VFDFileExtensions)
@@ -554,7 +565,8 @@ Module ImageIO
     Public Function SaveDiskImageToFile(Disk As DiskImage.Disk, FilePath As String, DoBackup As Boolean) As SaveImageResponse
         Dim Extension = IO.Path.GetExtension(FilePath)
 
-        If Extension.Equals(FloppyImageFormats.PDI_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
+        If Extension.Equals(FloppyImageFormats.DDI_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
+            Extension.Equals(FloppyImageFormats.PDI_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
             Extension.Equals(FloppyImageFormats.DCF_EXTENSION, StringComparison.OrdinalIgnoreCase) OrElse
             Extension.Equals(FloppyImageFormats.IMZ_EXTENSION, StringComparison.OrdinalIgnoreCase) Then
 
@@ -601,7 +613,7 @@ Module ImageIO
 
         Dim NewImage As IBitstreamImage = Nothing
 
-        If DiskImageType = FloppyImageType.BasicSectorImage Then
+        If TypeOf Disk.Image Is BasicSectorImage Then
             Dim Format = Disk.DiskParams.Format
 
             If Not FloppyDiskFormatIsStandard(Format) Then

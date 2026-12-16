@@ -6,8 +6,8 @@ Namespace ImageFormats.HFE
         Inherits BitStreamImageBase
         Implements IBitstreamImage
 
-        Private Const FILE_SIGNATURE_V1 = "HXCPICFE"
-        Private Const FILE_SIGNATURE_V3 = "HXCHFEV3"
+        Public Const FILE_SIGNATURE_V1 = "HXCPICFE"
+        Public Const FILE_SIGNATURE_V3 = "HXCHFEV3"
         Private _Header() As Byte
         Private _Tracks() As HFETrack
 

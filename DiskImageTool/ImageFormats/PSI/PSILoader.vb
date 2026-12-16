@@ -23,6 +23,10 @@ Namespace ImageFormats.PSI
             Return Image
         End Function
 
+        Public Function IsImage(data As Byte()) As Boolean
+            Return CheckSignature(PSISectorImage.FILE_SIGNATURE, data)
+        End Function
+
         Private Function GetImageFormat(PSI As PSISectorImage) As FloppyDiskFormat
             Dim DiskFormat As FloppyDiskFormat
             Dim SectorCount As Byte

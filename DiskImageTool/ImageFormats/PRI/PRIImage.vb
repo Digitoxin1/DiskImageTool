@@ -5,6 +5,7 @@ Namespace ImageFormats.PRI
         Inherits BitStreamImageBase
         Implements IBitstreamImage
 
+        Public Const FILE_SIGNATURE = "PRI "
         Private _BitRate As UShort
         Private _CurrentTrack As PRITrack
         Private _HasWeakBits As Boolean
@@ -75,7 +76,7 @@ Namespace ImageFormats.PRI
                 DeleteFileIfExists(FilePath)
 
                 Using fs As IO.FileStream = IO.File.OpenWrite(FilePath)
-                    Buffer = New PRIChunk("PRI ", _Header.ChunkData).ToBytes
+                    Buffer = New PRIChunk(FILE_SIGNATURE, _Header.ChunkData).ToBytes
                     fs.Write(Buffer, 0, Buffer.Length)
 
                     If _Comment.Length > 0 Then
@@ -161,7 +162,7 @@ Namespace ImageFormats.PRI
                     Chunk = New PRIChunk()
                     Response = Chunk.ReadFromBuffer(Buffer, Response.Offset)
                     If Response.ChecksumVerified Then
-                        If ChunkCount = 0 AndAlso Chunk.ChunkID <> "PRI " Then
+                        If ChunkCount = 0 AndAlso Chunk.ChunkID <> FILE_SIGNATURE Then
                             Exit Do
                         ElseIf Chunk.ChunkID = "END " Then
                             Result = True
@@ -207,7 +208,7 @@ Namespace ImageFormats.PRI
 
 
         Private Sub ProcessChunk(Chunk As PRIChunk)
-            If Chunk.ChunkID = "PRI " Then
+            If Chunk.ChunkID = FILE_SIGNATURE Then
                 _Header = New PRIFileHeader(Chunk.ChunkData)
 
             ElseIf Chunk.ChunkID = "TEXT" Then

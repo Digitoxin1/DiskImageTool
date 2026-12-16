@@ -5,7 +5,7 @@ Namespace ImageFormats.D86F
         Inherits BitStreamImageBase
         Implements IBitstreamImage
 
-        Private Const FILE_SIGNATURE = "86BF"
+        Public Const FILE_SIGNATURE = "86BF"
         Private _BitRate As UShort
         Private _DiskFlags As DiskFlags
         Private _MajorVersion As Byte

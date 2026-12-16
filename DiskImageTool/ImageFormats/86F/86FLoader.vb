@@ -17,5 +17,9 @@ Namespace ImageFormats.D86F
 
             Return Image
         End Function
+
+        Public Function IsImage(data As Byte()) As Boolean
+            Return CheckSignature(D86FImage.FILE_SIGNATURE, data)
+        End Function
     End Module
 End Namespace
