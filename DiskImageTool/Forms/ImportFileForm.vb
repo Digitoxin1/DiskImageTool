@@ -157,7 +157,7 @@ Public Class ImportFileForm
         Dim SubItem As ListViewItem.ListViewSubItem
         Dim BytesPerCluster = Parent.Root.BytesPerCluster
         Dim RowForeColor As Color
-        Dim SizeOnDisk As Long = AlignUp(CULng(File.Length), BytesPerCluster)
+        Dim SizeOnDisk As Long = AlignUpLong(File.Length, BytesPerCluster)
         Dim DefaultSelected As Boolean
 
         Dim ImportFile = Parent.AddFile(File.FullName, File.Name, SizeOnDisk)

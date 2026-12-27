@@ -137,8 +137,8 @@
             End If
         End Sub
 
-        Public Function GetAllocatedSize() As UInteger
-            Return AlignUp(FileSize, _BPB.BytesPerCluster)
+        Public Function GetAllocatedSize() As ULong
+            Return AlignUpLong(FileSize, _BPB.BytesPerCluster)
         End Function
 
         Public Function GetAllocatedSizeFromFAT() As UInteger

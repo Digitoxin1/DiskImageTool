@@ -6,8 +6,8 @@ Module Utility
         Return CeilDiv(value, alignment) * alignment
     End Function
 
-    Public Function AlignUp(value As ULong, alignment As ULong) As ULong
-        Return CeilDiv(value, alignment) * alignment
+    Public Function AlignUpLong(value As ULong, alignment As ULong) As ULong
+        Return CeilDivLong(value, alignment) * alignment
     End Function
 
     Public Sub ApplyResourcesToControls(ctrl As Control, res As System.ComponentModel.ComponentResourceManager)
@@ -30,7 +30,7 @@ Module Utility
         Return (value + divisor - 1UI) \ divisor
     End Function
 
-    Public Function CeilDiv(value As ULong, divisor As ULong) As ULong
+    Public Function CeilDivLong(value As ULong, divisor As ULong) As ULong
         Return (value + divisor - 1UL) \ divisor
     End Function
 

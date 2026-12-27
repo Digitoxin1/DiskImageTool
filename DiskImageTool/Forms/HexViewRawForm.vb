@@ -681,7 +681,7 @@ Partial Public Class HexViewRawForm
 
         If Sector IsNot Nothing Then
             Dim Offset = Sector.StartIndex
-            Dim MaxLineCount = CeilDiv(CULng(HexBox1.ByteProvider.Length), CULng(HexBox1.BytesPerLine))
+            Dim MaxLineCount = CeilDivLong(HexBox1.ByteProvider.Length, HexBox1.BytesPerLine)
             Dim Line = Offset \ HexBox1.BytesPerLine
             If MaxLineCount - Line < HexBox1.VerticalByteCount Then
                 Line -= HexBox1.VerticalByteCount - (MaxLineCount - Line)

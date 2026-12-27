@@ -266,7 +266,7 @@ Namespace DiskImage
         End Function
 
         Public Function InitializeAddFile(Directory As DirectoryBase, Options As AddFileOptions, Index As Integer, FileInfo As IO.FileInfo) As AddFileData
-            Dim ClustersRequired As UShort = CeilDiv(CULng(FileInfo.Length), Directory.Disk.BPB.BytesPerCluster)
+            Dim ClustersRequired As UShort = CeilDivLong(FileInfo.Length, Directory.Disk.BPB.BytesPerCluster)
 
             Dim AddFileData = InitializeAddFile(Directory, Options, Index, FileInfo.Name, ClustersRequired)
             AddFileData.FileInfo = FileInfo
@@ -446,7 +446,7 @@ Namespace DiskImage
 
             If FileData.FileInfo.Length > 0 Then
                 'Load file into buffer, padding with empty space if needed            
-                Dim FileSize = AlignUp(CULng(FileData.FileInfo.Length), ClusterSize)
+                Dim FileSize = AlignUpLong(FileData.FileInfo.Length, ClusterSize)
                 Dim FileBuffer = ReadFileIntoBuffer(FileData.FileInfo, FileSize, 0)
 
                 Dim LastCluster As UShort = 0

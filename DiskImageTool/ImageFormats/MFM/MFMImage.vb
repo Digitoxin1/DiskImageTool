@@ -137,7 +137,7 @@ Namespace ImageFormats.MFM
                             fs.WriteByte(0)
                         Next
                     Next
-                    Dim Offset As UInteger = AlignUp(CULng(fs.Position), 1024UL)
+                    Dim Offset As UInteger = AlignUpLong(fs.Position, 1024)
                     For i = 0 To _TrackCount - 1
                         For j = 0 To _SideCount - 1
                             fs.Seek(Offset, IO.SeekOrigin.Begin)

@@ -253,7 +253,7 @@ Namespace ImageFormats.TC
                                     'buffer = IBM_MFM.BitsToBytes(TransCopyTrack.Bitstream, Padding)
                                     buffer = IBM_MFM.BitsToBytes(IBM_MFM.ResizeBitstream(TransCopyTrack.Bitstream, BitLength), 0)
                                     Dim Offset = fs.Position
-                                    Dim NextBoundary = AlignUp(CULng(Offset), 65536UL)
+                                    Dim NextBoundary = AlignUpLong(Offset, 65536)
                                     If Offset + buffer.Length > NextBoundary Then
                                         For Counter = 0 To NextBoundary - Offset - 1
                                             fs.WriteByte(&H0)

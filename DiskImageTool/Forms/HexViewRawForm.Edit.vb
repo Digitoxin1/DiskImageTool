@@ -1395,7 +1395,7 @@ Partial Public Class HexViewRawForm
             Exit Sub
         End If
 
-        Dim LineCount = CLng(CeilDiv(CULng(Math.Max(HexBox1.ByteProvider.Length, 0)), CULng(HexBox1.BytesPerLine)))
+        Dim LineCount = CeilDivLong(Math.Max(HexBox1.ByteProvider.Length, 0), HexBox1.BytesPerLine)
         Dim LastLine = LineCount - HexBox1.VerticalByteCount
         If LastLine < 0 Then
             LastLine = 0
