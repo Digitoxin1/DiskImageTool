@@ -1965,10 +1965,10 @@ Voulez-vous écraser ?</value>
     <value>&amp;Restructurer l’image</value>
   </data>
   <data name="MainMenu_Tools_Win9xClean" xml:space="preserve">
-    <value>Retirer les modifications &amp;Windows</value>
+    <value>Effacer les horodatages &amp;étendus &amp;&amp; restaurer le nom OEM</value>
   </data>
   <data name="MainMenu_Tools_Win9xCleanBatch" xml:space="preserve">
-    <value>Suppression en lot des modifications Windows</value>
+    <value>Effacer les horodatages étendus &amp;&amp; restaurer le nom OEM par lot</value>
   </data>
   <data name="MainMenu_UpdateAvailable" xml:space="preserve">
     <value>Mise à jour disponible</value>

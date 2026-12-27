@@ -2241,10 +2241,10 @@ Do you wish to overwrite?</value>
     <value>&amp;Restructure Image</value>
   </data>
   <data name="MainMenu_Tools_Win9xClean" xml:space="preserve">
-    <value>Remove &amp;Windows Modifications</value>
+    <value>Clear &amp;Extended Timestamps &amp;&amp; Restore OEM Name</value>
   </data>
   <data name="MainMenu_Tools_Win9xCleanBatch" xml:space="preserve">
-    <value>Batch Remove Windows Modifications</value>
+    <value>Batch Clear Extended Timestamps &amp;&amp; Restore OEM Name</value>
   </data>
   <data name="MainMenu_UpdateAvailable" xml:space="preserve">
     <value>Update Available</value>

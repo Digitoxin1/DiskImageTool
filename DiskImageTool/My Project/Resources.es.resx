@@ -1965,10 +1965,10 @@ Archivo de imagen: '{1}'
     <value>&amp;Reestructurar Imagen</value>
   </data>
   <data name="MainMenu_Tools_Win9xClean" xml:space="preserve">
-    <value>Eliminar modificaciones de &amp;Windows</value>
+    <value>Borrar marcas de tiempo &amp;extendidas &amp;&amp; restaurar el nombre OEM</value>
   </data>
   <data name="MainMenu_Tools_Win9xCleanBatch" xml:space="preserve">
-    <value>Eliminar modificaciones de Windows por lote</value>
+    <value>Borrar marcas de tiempo extendidas &amp;&amp; restaurar el nombre OEM por lotes</value>
   </data>
   <data name="MainMenu_UpdateAvailable" xml:space="preserve">
     <value>Actualización disponible</value>

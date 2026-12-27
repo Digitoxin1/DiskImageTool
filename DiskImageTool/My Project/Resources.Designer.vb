@@ -6730,7 +6730,7 @@ Namespace My.Resources
         End Property
         
         '''<summary>
-        '''  Looks up a localized string similar to Remove &amp;Windows Modifications.
+        '''  Looks up a localized string similar to Clear &amp;Extended Timestamps &amp;&amp; Restore OEM Name.
         '''</summary>
         Friend ReadOnly Property MainMenu_Tools_Win9xClean() As String
             Get
@@ -6739,7 +6739,7 @@ Namespace My.Resources
         End Property
         
         '''<summary>
-        '''  Looks up a localized string similar to Batch Remove Windows Modifications.
+        '''  Looks up a localized string similar to Batch Clear Extended Timestamps &amp;&amp; Restore OEM Name.
         '''</summary>
         Friend ReadOnly Property MainMenu_Tools_Win9xCleanBatch() As String
             Get

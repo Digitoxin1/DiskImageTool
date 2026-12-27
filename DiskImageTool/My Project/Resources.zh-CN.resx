@@ -1965,10 +1965,10 @@ Flux 映像集：“{0}”
     <value>重组映像(&amp;R)</value>
   </data>
   <data name="MainMenu_Tools_Win9xClean" xml:space="preserve">
-    <value>移除 Windows 修改(&amp;W)</value>
+    <value>清除扩展时间戳(&amp;E) &amp;&amp; 恢复 OEM 名称</value>
   </data>
   <data name="MainMenu_Tools_Win9xCleanBatch" xml:space="preserve">
-    <value>批量移除 Windows 修改</value>
+    <value>批量清除扩展时间戳 &amp;&amp; 恢复 OEM 名称</value>
   </data>
   <data name="MainMenu_UpdateAvailable" xml:space="preserve">
     <value>有可用更新</value>

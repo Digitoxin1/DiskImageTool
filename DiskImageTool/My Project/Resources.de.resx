@@ -1965,10 +1965,10 @@ Möchten Sie ihn überschreiben?</value>
     <value>&amp;Abbild restrukturieren</value>
   </data>
   <data name="MainMenu_Tools_Win9xClean" xml:space="preserve">
-    <value>&amp;Windows-Änderungen entfernen</value>
+    <value>&amp;Erweiterte Zeitstempel löschen &amp;&amp; OEM-Namen wiederherstellen</value>
   </data>
   <data name="MainMenu_Tools_Win9xCleanBatch" xml:space="preserve">
-    <value>Windows-Änderungen im Stapel entfernen</value>
+    <value>Erweiterte Zeitstempel löschen &amp;&amp; OEM-Namen wiederherstellen (Batch)</value>
   </data>
   <data name="MainMenu_UpdateAvailable" xml:space="preserve">
     <value>Update verfügbar</value>
